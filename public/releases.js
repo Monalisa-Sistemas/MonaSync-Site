@@ -122,7 +122,7 @@
       for (const result of releases) {
         if (rows.length === historyLength) break;
         if (result.status === "rejected") {
-          if (rows.length) return { rows, partial: true };
+          if (rows.length) return rows;
           throw result.reason;
         }
         const row = result.value;
@@ -132,10 +132,11 @@
         }
       }
     }
-    return { rows, partial: false };
+    return rows;
   }
 
   function notes(text, container) {
+    const distributionInfo = /github|git\.io\b|authenticode|sha[-\s]?256/i;
     const blocks = text
       .trim()
       .replace(/\r/g, "")
@@ -145,6 +146,7 @@
       if (/^[-*] /.test(block)) {
         const ul = document.createElement("ul");
         for (const line of block.split(/\n(?=[-*] )/)) {
+          if (distributionInfo.test(line)) continue;
           const li = document.createElement("li");
           li.textContent = line
             .replace(/^[-*] /, "")
@@ -152,8 +154,9 @@
             .replaceAll("`", "");
           ul.append(li);
         }
-        container.append(ul);
+        if (ul.childElementCount) container.append(ul);
       } else {
+        if (distributionInfo.test(block)) continue;
         const p = document.createElement("p");
         p.textContent = block
           .replace(/^#{1,6}\s+/, "")
@@ -180,10 +183,6 @@
       const body = document.createElement("div");
       body.className = "release-body";
       notes(row.body, body);
-      const link = document.createElement("a");
-      link.href = page + "/tag/" + encodeURIComponent(row.tag);
-      link.textContent = "Ver release no GitHub ↗";
-      body.append(link);
       panel.append(summary, body);
       return panel;
     });
@@ -191,14 +190,16 @@
   }
   function display(rows, fresh) {
     const row = rows[0];
-    const href = row?.url || page;
+    const href = row?.url || null;
     downloadTarget = href;
+    status.textContent = row ? "" : "O download está temporariamente indisponível.";
     for (const button of buttons) {
+      button.disabled = !row;
       button.setAttribute(
         "aria-label",
         row
           ? "Baixar MonaSync " + row.version + " para Windows"
-          : "Consultar versões do MonaSync",
+          : "Download indisponível",
       );
     }
     document
@@ -213,15 +214,15 @@
       : "MonaSync para Windows";
     document.getElementById("kit-file").textContent = row
       ? "Windows x64 · " + fileSize
-      : "Consulte o canal de distribuição";
+      : "Windows x64";
     document.getElementById("version-chip").textContent = row
       ? fresh
         ? "Versão " + row.version + " disponível"
-        : "Instalador de referência · " + row.version
-      : "Canal de versões";
+        : "Versão " + row.version
+      : "Notas de versão";
     document.getElementById("download-label").textContent = row
       ? "Baixar para Windows"
-      : "Consultar versões";
+      : "Download indisponível";
     document.getElementById("file-info").textContent = row
       ? "Instalador .exe · " + fileSize
       : "Instalador indisponível";
@@ -231,23 +232,11 @@
 
   async function refresh() {
     try {
-      const { rows, partial } = await resolveChannel();
+      const rows = await resolveChannel();
       confirmedRows = rows;
-      status.textContent = !rows.length
-        ? "O canal público está sem instalador completo estável do MonaSync."
-        : partial
-          ? "A consulta às versões anteriores está temporariamente indisponível."
-          : "";
       return display(rows, true);
     } catch {
-      status.textContent =
-        "Consulta ao GitHub indisponível. Exibindo o instalador de referência da revisão do site.";
-      if (confirmedRows !== undefined) {
-        status.textContent = confirmedRows.length
-          ? "Consulta ao GitHub indisponível. Exibindo a última versão verificada nesta sessão."
-          : "Consulta ao GitHub indisponível. Na última consulta o canal estava sem instalador elegível.";
-        return display(confirmedRows, false);
-      }
+      if (confirmedRows !== undefined) return display(confirmedRows, false);
       if (location.protocol === "file:") return referenceDownload;
       try {
         const { data } = await request("./notes.json");
@@ -280,18 +269,17 @@
     const button = downloadForm.querySelector("button");
     async function startDownload() {
       button.disabled = true;
-      status.textContent = "Consultando a versão para Windows…";
-      let message;
+      status.textContent = "Preparando o download…";
       try {
-        const { rows } = await resolveChannel();
+        const rows = await resolveChannel();
         downloadTarget = rows[0]?.url;
-        message = downloadTarget ? "Seu download está pronto." : "O canal está sem instalador completo disponível.";
       } catch {
         downloadTarget = referenceDownload;
-        message = "Consulta indisponível. Usando o instalador de referência.";
       }
       button.disabled = !downloadTarget;
-      status.textContent = message;
+      status.textContent = downloadTarget
+        ? "Seu download está pronto."
+        : "O download está temporariamente indisponível.";
       if (downloadTarget) location.assign(downloadTarget);
     }
     downloadForm.addEventListener("submit", event => {
@@ -305,7 +293,7 @@
   downloadForm.addEventListener("submit", async event => {
     event.preventDefault();
     const target = Date.now() - lastCheck < 60000 ? downloadTarget : await check();
-    location.assign(target);
+    if (target) location.assign(target);
   });
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden && Date.now() - lastCheck >= 60000) check();

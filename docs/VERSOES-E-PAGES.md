@@ -20,7 +20,7 @@ A versão mais recente é a **maior versão semântica estável do MonaSync com 
 4. Conferir o nome da tag devolvida, a data de publicação, os indicadores de rascunho e de pré-lançamento. A versão calculada para o arquivo omite o prefixo `v`.
 5. Procurar o asset `MonaSync-Setup-X.Y.Z.exe`, já no estado `uploaded`, com tamanho positivo. A URL precisa corresponder ao host GitHub, à organização, ao repositório, à tag e ao nome exatos daquele instalador.
 6. Reter até três versões distintas. A primeira alimenta os três botões de download, o selo de versão e os dados do pacote. As três alimentam as notas.
-7. Se uma consulta anterior à primeira versão elegível falhar por limite da API ou indisponibilidade, a atualização passa para a última confirmação disponível. Se a falha ocorrer depois de confirmar a primeira versão, a interface pode oferecer o instalador atual e identificar o histórico parcial.
+7. Se uma consulta anterior à primeira versão elegível falhar por limite da API ou indisponibilidade, a atualização passa para a última confirmação disponível. Se a falha ocorrer depois de confirmar a primeira versão, a interface pode oferecer o instalador atual e exibir as notas já obtidas.
 
 Essa estratégia consulta um índice compacto de nomes antes de pedir as releases completas. Na revisão, o canal tinha 92 tags. O índice íntegro tinha aproximadamente 42 kB de JSON descomprimido. A listagem integral de todas as releases, com metadados de assets e corpos, ultrapassava 1 MB. [Paginação da API GitHub](https://docs.github.com/en/rest/using-the-rest-api/using-pagination-in-the-rest-api) · [API de releases por tag](https://docs.github.com/en/rest/releases/releases#get-a-release-by-tag-name)
 
@@ -36,10 +36,10 @@ Os três controles são botões de formulário nativos. Ao passar o ponteiro, o 
 | --- | --- |
 | Outra família de produto publicada no canal ou marcada como latest | Continua a pesquisa das tags elegíveis. O executável corresponde à release de MonaSync validada. |
 | ZIP, delta, Print Agent, tamanho zero, asset ainda em processamento ou URL divergente | Descarta a candidata e continua em ordem de versão. |
-| Canal consultado até o fim e sem instalador elegível | A página identifica a indisponibilidade e oferece a listagem de versões. |
-| Erro ou limite da API depois de uma consulta completa | Usa o resultado confirmado na sessão e identifica a indisponibilidade de atualização. |
-| Falha da API na primeira carga | Identifica a versão de referência da revisão do site e oferece seu executável oficial. As notas correspondentes são lidas de `notes.json`. |
-| JavaScript desativado ou falha simultânea das consultas | Os três botões enviam para baixar.html, cujo redirecionamento em noscript aponta para o instalador de referência conferido. O botão de repetição permite tentar novamente. O selo inicial indica a natureza de referência dessa versão. |
+| Canal consultado até o fim e sem instalador elegível | Os botões ficam desativados e a página informa a indisponibilidade do download. |
+| Erro ou limite da API depois de uma consulta completa | Mantém o resultado confirmado na sessão. |
+| Falha da API na primeira carga | Exibe o número da versão de referência e oferece seu executável oficial. As notas correspondentes são lidas de `notes.json`. |
+| JavaScript desativado ou falha simultânea das consultas | Os três botões enviam para baixar.html, cujo redirecionamento em noscript aponta para o instalador de referência conferido. O botão de repetição permite tentar novamente. O selo inicial apresenta o número da versão. |
 
 A referência incluída na V2 é a release 1.1.82, com executável de 173.741.382 bytes e URL de download verificada por HTTP HEAD. O tamanho é exibido em MB decimais com separador de pt-BR. Renovar essa referência em futuras revisões do site significa verificar novamente o arquivo, seu tamanho e a tag e atualizar a tag de referência do formulário principal e a página baixar.html, a identificação estática e os três registros de notas locais. A consulta dinâmica acompanha as publicações novas independentemente dessa manutenção. [Release de referência](https://github.com/Monalisa-Sistemas/MonaSync-Updates/releases/tag/1.1.82)
 
@@ -47,7 +47,7 @@ A referência incluída na V2 é a release 1.1.82, com executável de 173.741.38
 
 As entradas do histórico carregam tag, versão, data, texto, tamanho e URL do instalador. O componente abre a versão mais recente em primeiro lugar. Os resumos preservam a estrutura de listas e parágrafos do corpo público e usam nós DOM de texto. As datas usam pt-BR no fuso America/Sao_Paulo.
 
-O HTML já contém os três painéis de referência para acesso pelo arquivo local e com JavaScript desativado. A cópia local em notes.json contém notas de três releases cujo instalador foi conferido. Os URLs usam a mesma correspondência de tag e nome da consulta dinâmica, e a primeira entrada precisa corresponder à referência do HTML. O texto da release permanece disponível também no GitHub por um link à tag individual.
+O HTML já contém os três painéis de referência para acesso pelo arquivo local e com JavaScript desativado. A cópia local em notes.json contém notas de três releases cujo instalador foi conferido. Os URLs usam a mesma correspondência de tag e nome da consulta dinâmica, e a primeira entrada precisa corresponder à referência do HTML. As notas exibem as mudanças do produto. O site omite referências à hospedagem, à assinatura Authenticode e ao hash de distribuição tanto no histórico dinâmico quanto na cópia estática.
 
 ## Prévia e aprovação
 

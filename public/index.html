@@ -11,7 +11,7 @@
     <title>MonaSync — Sincronização para sua operação</title>
     <link rel="icon" href="./assets/mona.webp" />
     <link rel="stylesheet" href="./style.css" />
-    <script src="./releases.js" defer></script>
+    <script src="./releases.js?v=2" defer></script>
     <link rel="stylesheet" href="./demo.css" />
     <link rel="stylesheet" href="./mapa.css" />
     <script src="./nucleo.js" defer></script>
@@ -234,7 +234,7 @@
         <div class="wrap hero-inner">
           <div class="hero-copy">
             <a class="version-chip" href="#versoes"
-              ><i></i><span id="version-chip">Instalador de referência · 1.1.82</span
+              ><i></i><span id="version-chip">Versão 1.1.82</span
               ><svg width="12" height="12" aria-hidden="true" focusable="false">
                 <use href="#i-external" /></svg
             ></a>
@@ -961,23 +961,10 @@
                   <use href="#i-down" /></svg
               ></button>
             </div>
-            <a
-              class="text-link"
-              href="https://github.com/Monalisa-Sistemas/MonaSync-Updates/releases"
-              >Histórico completo
-              <svg width="15" height="15" aria-hidden="true" focusable="false">
-                <use href="#i-external" /></svg
-            ></a>
           </div>
           <div>
             <p id="release-status" role="status"></p>
-            <div id="release-list"><details open=""><summary>MonaSync 1.1.82<time datetime="2026-11-19T01:00:02.0000000Z">18 de nov. de 2026</time><span class="release-toggle" aria-hidden="true"></span></summary><div class="release-body"><p>Build 125.</p><ul><li>A carga geral registra interrupções e permite ao PDV cancelar uma carga confirmada em andamento. O acompanhamento mostra a situação de cada caixa.</li><li>A replicação rápida atualiza as referências fiscais dos produtos quando as respectivas regras mudam no Gestores.</li><li>A integração de vendas trata a precisão dos valores dos itens e a identificação fiscal do destinatário ao conciliar a venda com o documento original.</li></ul><p>O instalador é publicado sem assinatura Authenticode, acompanhado do SHA-256.</p><a href="https://github.com/Monalisa-Sistemas/MonaSync-Updates/releases/tag/1.1.82">Ver release no GitHub ↗</a></div></details><details><summary>MonaSync 1.1.81<time datetime="2026-11-18T19:18:45.0000000Z">18 de nov. de 2026</time><span class="release-toggle" aria-hidden="true"></span></summary><div class="release-body"><p>Build 124.</p><ul><li>O atualizador tenta outro processo confiável do Windows quando a cópia temporária fica presa a um grupo de processos. A elevação via UAC e a verificação de isolamento continuam obrigatórias antes de iniciar a cópia.</li><li>As configurações dos PDVs permitem enviar parâmetros gerais e por terminal, acompanhar a confirmação, consultar o histórico e configurar integrações. O terminal precisa oferecer suporte aos parâmetros para aplicá-los.</li><li>A conciliação de configurações trata conflitos e evita repetições do mesmo diagnóstico no heartbeat.</li><li>A recepção e a publicação fiscal preservam separadamente a desoneração de ICMS e a de ICMS-ST informadas pela venda.</li></ul><p>O instalador é publicado sem assinatura Authenticode, acompanhado do SHA-256.</p><a href="https://github.com/Monalisa-Sistemas/MonaSync-Updates/releases/tag/1.1.81">Ver release no GitHub ↗</a></div></details><details><summary>MonaSync 1.1.80<time datetime="2026-11-18T01:34:38.0000000Z">17 de nov. de 2026</time><span class="release-toggle" aria-hidden="true"></span></summary><div class="release-body"><p>Build 123.</p><ul><li>A carga geral e a replicação enviam a opção de fracionamento da unidade base do produto. Mudanças nessa opção chegam pela replicação. Um PDV compatível lê fracionar. O valor true permite quantidade fracionada e false exige quantidade inteira. Se a origem ainda não tiver essa informação, prevalece a regra anterior do caixa. Produtos já armazenados recebem o campo na importação. Uma carga geral do cadastro de origem atualiza o catálogo inteiro. A opção expBalanca continua indicando exportação para a balança.</li><li>O Scalar inclui um guia de integração, exemplos de chamadas e instruções de recuperação para os fluxos de PDV, vendas, orçamentos, trocas, delivery, impressão e backup. As regras são apresentadas em linguagem de negócio.</li><li>A edição e a validação do parcelamento TEF foram reorganizadas, preservando as regras de pagamento.</li></ul><p>O instalador é publicado sem assinatura Authenticode, acompanhado do SHA-256.</p><a href="https://github.com/Monalisa-Sistemas/MonaSync-Updates/releases/tag/1.1.80">Ver release no GitHub ↗</a></div></details></div>
-            <noscript
-              ><a
-                href="https://github.com/Monalisa-Sistemas/MonaSync-Updates/releases"
-                >Consultar notas no GitHub</a
-              ></noscript
-            >
+            <div id="release-list"><details open=""><summary>MonaSync 1.1.82<time datetime="2026-11-19T01:00:02.0000000Z">18 de nov. de 2026</time><span class="release-toggle" aria-hidden="true"></span></summary><div class="release-body"><p>Build 125.</p><ul><li>A carga geral registra interrupções e permite ao PDV cancelar uma carga confirmada em andamento. O acompanhamento mostra a situação de cada caixa.</li><li>A replicação rápida atualiza as referências fiscais dos produtos quando as respectivas regras mudam no Gestores.</li><li>A integração de vendas trata a precisão dos valores dos itens e a identificação fiscal do destinatário ao conciliar a venda com o documento original.</li></ul></div></details><details><summary>MonaSync 1.1.81<time datetime="2026-11-18T19:18:45.0000000Z">18 de nov. de 2026</time><span class="release-toggle" aria-hidden="true"></span></summary><div class="release-body"><p>Build 124.</p><ul><li>O atualizador tenta outro processo confiável do Windows quando a cópia temporária fica presa a um grupo de processos. A elevação via UAC e a verificação de isolamento continuam obrigatórias antes de iniciar a cópia.</li><li>As configurações dos PDVs permitem enviar parâmetros gerais e por terminal, acompanhar a confirmação, consultar o histórico e configurar integrações. O terminal precisa oferecer suporte aos parâmetros para aplicá-los.</li><li>A conciliação de configurações trata conflitos e evita repetições do mesmo diagnóstico no heartbeat.</li><li>A recepção e a publicação fiscal preservam separadamente a desoneração de ICMS e a de ICMS-ST informadas pela venda.</li></ul></div></details><details><summary>MonaSync 1.1.80<time datetime="2026-11-18T01:34:38.0000000Z">17 de nov. de 2026</time><span class="release-toggle" aria-hidden="true"></span></summary><div class="release-body"><p>Build 123.</p><ul><li>A carga geral e a replicação enviam a opção de fracionamento da unidade base do produto. Mudanças nessa opção chegam pela replicação. Um PDV compatível lê fracionar. O valor true permite quantidade fracionada e false exige quantidade inteira. Se a origem ainda não tiver essa informação, prevalece a regra anterior do caixa. Produtos já armazenados recebem o campo na importação. Uma carga geral do cadastro de origem atualiza o catálogo inteiro. A opção expBalanca continua indicando exportação para a balança.</li><li>O Scalar inclui um guia de integração, exemplos de chamadas e instruções de recuperação para os fluxos de PDV, vendas, orçamentos, trocas, delivery, impressão e backup. As regras são apresentadas em linguagem de negócio.</li><li>A edição e a validação do parcelamento TEF foram reorganizadas, preservando as regras de pagamento.</li></ul></div></details></div>
           </div>
         </div>
       </section>
