@@ -1,41 +1,36 @@
-# Validação da prévia local
+# Validação da prévia cinematográfica
 
-Revisão realizada em Chromium no Windows, com a pasta `public/` servida por HTTP e o canal público do MonaSync consultado pelo navegador. Este registro separa o comportamento observado na página integrada dos números de orçamento definidos na especificação.
+Verificação local de 19 de novembro de 2026. O Chromium abriu o arquivo pelo disco, a raiz do servidor HTTP e o caminho de projeto simulado do Pages. As capturas de aprovação usam janelas de 1440 × 900 e 390 × 844. A gravação local percorre a abertura, uma venda ilustrativa, as três etapas de parametrização, o mapa e a tabela de vendas.
 
-## Percurso testado
+## Abertura e nitidez
 
-| Ação | Evidência observada |
+| Ensaio | Resultado |
 | --- | --- |
-| Abrir a página | Os três links de download resolveram para o mesmo arquivo MonaSync-Setup-1.1.82.exe. A release reportou 173.741.382 bytes. O endpoint público do executável respondeu HTTP 200 à consulta HEAD. |
-| Repetir uma venda | O PDV 02 registrou o primeiro item, atualizou o total para R$ 24,90, concluiu a venda #1042 e enviou o cupom. O MonaSync passou de aguardando para recebendo e, finalmente, venda recebida. |
-| Pausar durante o envio | A posição do recibo na curva permaneceu idêntica durante a pausa e a animação chegou ao destino após retomar. |
-| Alterar largura da abertura | As extremidades da curva coincidiram com os pontos médios das portas de origem e destino dentro da tolerância de 0,6 px CSS em 320, 390, 768, 1024 e 1440 px. |
-| Acompanhar o console no desktop | A rolagem centralizou cada capítulo e alterou o painel correspondente. O retorno à primeira etapa permitiu trocar novamente o alcance da configuração. |
-| Escolher apenas PDV 02 | A distribuição identificou os demais terminais fora do envio e o histórico mostrou uma única linha. |
-| Voltar a Todos os PDVs | A etapa final apresentou três confirmações. |
-| Alternar as quatro integrações | Cada seleção exibiu a descrição daquele sistema. A revisão geométrica do mapa conferiu as cinco rotas e as oito portas físicas dos chips. |
-| Abrir uma rotina pelo teclado | Enter no resumo abriu o detalhe. O controle permaneceu acessível quando a fotografia já havia terminado sua entrada. |
-| Abrir uma nota anterior | A segunda release expandiu e apresentou seu conteúdo. |
-| Revisar checks e expansores | A revisão de geometria mediu os centros dos três monitores, do selo e dos seis expansores a 100%, 125% e 200% de zoom CSS. O desvio medido nos dois eixos foi zero. |
+| Arquivo aberto pelo Explorador | Os três scripts clássicos carregaram. O navegador desenhou o núcleo, o Gestores e os dois PDVs. O nome Gestores ficou dentro do quadro. |
+| Enquadramentos da câmera | Conferidos os quatro rótulos em três posições de câmera, em 320, 390, 700, 768, 1024, 1440, 1706 e 2048 px. Todos permaneceram dentro da instalação e da largura visível. |
+| Nome MonaSync durante o movimento | O material da tampa está livre de texto rasterizado. O navegador desenha o nome em Manrope e o posiciona na projeção do núcleo. A inspeção confirmou ausência de transformação CSS nos quatro nomes nas três posições. |
+| Venda ilustrativa | O botão Venda inicia o registro no PDV 02. O cupom percorre o ramal de retorno e a legenda identifica a venda #1042 recebida por R$ 24,90. |
+| Pausa e retomada | O contador de chamadas de desenho permaneceu constante na pausa manual e depois de sair da janela. Voltou a avançar ao reproduzir e ao retornar à abertura. |
+| Sem WebGL | A imagem local de reserva decodificou e permaneceu visível. O ensaio de perda e restauração de contexto alternou de canvas para pôster e de volta para canvas. |
+| Movimento reduzido | O telefone abriu com o pôster e os nomes da cena. Ao ativar a preferência numa página aberta, o pôster e a identificação MonaSync ficaram visíveis. A escolha de Venda exibiu o recebimento. |
+| JavaScript desativado | O arquivo local apresentou o pôster, as notas de referência e três controles do formulário de download. |
 
-Os detalhes das coordenadas dos ícones e das conexões estão em [Demonstração](DEMONSTRACAO.md) e [Integrações](INTEGRACOES.md).
+## Demonstração, integrações e rotinas
 
-## Estados alternativos
+- A rolagem de configuração a distribuição e confirmação, seguida pelo percurso inverso, mudou o painel em ambos os sentidos. A escolha individual ativou apenas o ramal do PDV 02 e uma entrada de histórico. A escolha geral apresentou os três destinatários.
+- Os cinco seletores de integração atualizaram a explicação correspondente. O SVG principal ficou sem rotação nem escala CSS em todas as seleções. O movimento ficou no equipamento escolhido e no pulso da rota.
+- As três rotinas foram verificadas em 320, 390, 768 e 1440 px. Nas vendas, a menor separação entre o final do selo Emitida e o início do número fiscal foi de 22 px no painel e 30 px na ampliação. O diálogo manteve a disposição no zoom de 125% e 200%. Escape devolveu o foco ao controle de abertura.
+- O site abriu no prefixo local simulado /MonaSync-Site/. A revisão integrada encontrou zero exceções JavaScript não tratadas e zero respostas HTTP locais de erro. A largura total do documento coube nas janelas verificadas.
 
-- **Sete larguras.** A página integrada foi exercitada em 320, 390, 700, 768, 900, 1024 e 1440 px. A largura do documento coube na janela em todos os casos.
-- **Movimento reduzido.** Em viewport móvel de 390 px, o pôster apareceu, a moldura do console ficou estática e os controles permitiram navegar entre envio e confirmação.
-- **JavaScript desativado.** Os três painéis explicativos permaneceram legíveis e o link de download tinha como destino a release oficial.
-- **WebGL indisponível.** O navegador conservou o pôster e a página continuou utilizável.
-- **API com HTTP 403.** A página sinalizou o uso das notas locais e os links de download voltaram à página oficial de releases.
-- **Nova versão simulada.** A alteração de 2.1.0 para 2.1.1 na resposta de teste atualizou a ficha de versão e a URL do instalador após nova consulta. Entradas de Print Agent e pré-lançamento foram excluídas.
-- **Subdiretório do Pages.** A página abriu com o prefixo local simulado `/MonaSync-Site/`. A imagem da abertura, os scripts e o painel inicial carregaram corretamente.
-- **Erros de execução.** No percurso integrado, o monitor do navegador registrou zero exceções não tratadas e zero respostas locais de erro HTTP.
+## Download e histórico
 
-## Volume de recursos
+A consulta ao canal real identificou o executável estável MonaSync-Setup-1.1.82.exe com 173.741.382 bytes. Seu endpoint respondeu HTTP 200 por HEAD. O navegador apresentou a mesma versão nos três botões. Durante o limite anônimo HTTP 403 da API, a página identificou a referência e manteve o executável correto. As três notas permaneceram disponíveis inclusive ao abrir o arquivo local.
 
-A abertura em janela de 1280 × 800 carregou aproximadamente 266 kB da origem local no ensaio. A medição soma `encodedBodySize` dos recursos locais e do documento até a primeira apresentação das notas, com a pasta servida por Python. O valor exclui respostas da API GitHub, cabeçalhos, o executável e a gravação de revisão. Cache, resolução e proximidade das imagens com a área visível afetam a medição.
+O ensaio controlado incluiu outro produto, uma tag sem instalador completo, paginação e uma versão nova publicada durante a sessão. A revisão completa, com os critérios de elegibilidade e atualização da aba, está em [Versões e Pages](VERSOES-E-PAGES.md).
 
-A pasta de publicação ocupa aproximadamente 412 kB e inclui as alternativas de imagem para tamanhos diferentes, as duas fontes, os arquivos de licença e a cópia das notas. A página escolhe a resolução do fundo pelo tamanho de tela. As três fotografias operacionais usam carregamento tardio. Os vídeos de referência, as pranchas FFmpeg e o vídeo de aprovação ficam fora desta pasta.
+## Volume da distribuição
+
+A pasta public contém aproximadamente 723 kB em disco, incluindo as duas fontes, licenças e recursos de referência da primeira composição. O pôster de desktop ocupa cerca de 133 kB e o móvel cerca de 30 kB. O navegador escolhe uma variante antes de receber o primeiro quadro WebGL. A geometria é construída localmente. Os vídeos MP4 e as pranchas de pesquisa ficam fora da distribuição.
 
 ## Contraste de pares planos
 
@@ -53,4 +48,4 @@ Os valores abaixo foram calculados com luminância relativa sRGB. Eles verificam
 
 Os tamanhos de telefone foram emulados em Chromium. A sessão não incluiu Safari em iPhone físico, auditoria completa com leitor de tela ou medição de FPS em hardware de caixa. A disponibilidade do executável foi verificada por metadados públicos e resposta HTTP. A instalação do aplicativo não faz parte do ensaio do site.
 
-A revisão permanece local para aprovação visual. A publicação e a conferência da URL real do GitHub Pages pertencem à etapa posterior descrita em [Versões e Pages](VERSOES-E-PAGES.md).
+O destino aprovado para publicação é Monalisa-Sistemas/MonaSync-Site. A configuração e os critérios de distribuição estão em [Versões e Pages](VERSOES-E-PAGES.md).

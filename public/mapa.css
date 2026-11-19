@@ -413,3 +413,279 @@
     }
   }
 }
+
+/* The integration bench keeps every connector on its chassis while focus moves between instruments. */
+.integration-atlas {
+  background: #101513;
+}
+.atlas-layout {
+  display: block;
+}
+.atlas-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(230px, 0.7fr);
+  column-gap: 8%;
+  align-items: end;
+}
+.atlas-controls > .section-label {
+  grid-column: 1/-1;
+}
+.atlas-controls h2 {
+  margin: 16px 0 24px;
+  font-size: clamp(48px, 5.7vw, 86px);
+}
+.atlas-controls h2 br {
+  display: none;
+}
+.atlas-controls h2 em {
+  white-space: nowrap;
+}
+.atlas-instruction {
+  justify-self: end;
+  max-width: 29ch;
+  margin: 0 0 28px;
+  font-size: 16px;
+}
+.atlas-options {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border: 1px solid #485047;
+  border-radius: 9px 9px 0 0;
+  overflow: hidden;
+}
+.atlas-options label {
+  border-right: 1px solid #424b41;
+}
+.atlas-options label:last-child {
+  border-right: 0;
+}
+.atlas-option {
+  min-height: 57px;
+  border: 0;
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 1px 9px;
+  padding: 8px clamp(8px, 1.3vw, 20px);
+}
+.atlas-option-icon {
+  grid-row: 1/3;
+  align-self: center;
+}
+.atlas-option strong {
+  align-self: end;
+  letter-spacing: -0.03em;
+  font-size: 14px;
+}
+.atlas-option small {
+  grid-column: 2;
+  align-self: start;
+  margin: 0;
+  color: #b0b5aa;
+  font:
+    400 11px/1.45 Space,
+    sans-serif;
+}
+.atlas-arr {
+  display: none;
+}
+.atlas-plate {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 0.75fr);
+  border-radius: 0 0 13px 13px;
+  background: #202723;
+  box-shadow: 0 24px 60px -33px #000;
+  isolation: isolate;
+}
+.atlas-chart {
+  background:
+    radial-gradient(ellipse at 48% 48%, #5d61522b, transparent 68%), #1b221e;
+  padding: 20px 2%;
+  align-self: stretch;
+  display: grid;
+  align-content: center;
+  perspective: 950px;
+  overflow: hidden;
+}
+.atlas-chart:before {
+  inset: 15% 3%;
+  transform: rotate(-10deg) scaleY(0.84);
+  border-color: #6d796830;
+}
+.atlas-graphic {
+  overflow: visible;
+  transform-origin: 50% 58%;
+}
+.atlas-notes {
+  display: grid;
+  align-items: center;
+  margin: 0;
+  padding: clamp(18px, 2.2vw, 35px);
+  border: 0;
+  border-left: 1px solid #485044;
+  position: relative;
+  background: linear-gradient(130deg, #343a31, #262d26 64%);
+}
+.atlas-notes:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, #dcb98498, transparent);
+}
+.atlas-note h3 {
+  font:
+    580 clamp(20px, 2.3vw, 35px)/1.08 Manrope,
+    sans-serif;
+  letter-spacing: -0.06em;
+  color: #f6f0df;
+  margin: 0 0 11px;
+}
+.atlas-note p {
+  font-size: 14px;
+  line-height: 1.67;
+}
+.atlas-note .atlas-direction {
+  color: #f4c17b;
+  font-size: 12px;
+}
+.atlas-portrait {
+  display: block;
+  width: min(100%, 170px);
+  height: clamp(88px, 8.6vw, 126px);
+  margin: 0 auto 18px;
+  overflow: visible;
+}
+.atlas-object {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+.integration-atlas:has(input[value="monasync"]:checked)
+  [data-atlas-note="monasync"] {
+  display: block;
+}
+.integration-atlas[data-interactive] :is(.atlas-node, .atlas-core) {
+  cursor: pointer;
+}
+@keyframes atlas-inspect {
+  from {
+    transform: perspective(850px) rotateY(-13deg) translateY(5px) scale(0.93);
+  }
+  to {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .atlas-object {
+    transition:
+      transform 0.45s cubic-bezier(0.22, 0.75, 0.23, 1),
+      opacity 0.35s;
+  }
+  .integration-atlas:has(input[value="gestores"]:checked)
+    [data-atlas-node="gestores"]
+    .atlas-object,
+  .integration-atlas:has(input[value="pdv"]:checked)
+    [data-atlas-node="pdv"]
+    .atlas-object,
+  .integration-atlas:has(input[value="sincdata"]:checked)
+    [data-atlas-node="sincdata"]
+    .atlas-object,
+  .integration-atlas:has(input[value="ifood"]:checked)
+    [data-atlas-node="ifood"]
+    .atlas-object {
+    transform: scale(1.1) translateY(-2px);
+  }
+  .integration-atlas[data-in-view] .atlas-note .atlas-portrait {
+    animation: atlas-inspect 0.5s cubic-bezier(0.22, 0.75, 0.23, 1) both;
+  }
+}
+.integration-atlas:not([data-in-view]) .atlas-assembly {
+  animation-play-state: paused;
+}
+@media (max-width: 760px) {
+  .atlas-controls {
+    grid-template-columns: 1fr;
+  }
+  .atlas-controls h2 {
+    margin: 12px 0;
+  }
+  .atlas-instruction {
+    justify-self: start;
+    max-width: none;
+    font-size: 14px;
+    margin: 0 0 16px;
+  }
+  .atlas-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+  }
+  .atlas-options label {
+    flex: 1 0 30%;
+    border-right: 0;
+  }
+  .atlas-option {
+    display: flex;
+    min-height: 41px;
+    padding: 6px 8px;
+    gap: 6px;
+  }
+  .atlas-option strong {
+    align-self: center;
+    font-size: 12px;
+  }
+  .atlas-option small {
+    display: none;
+  }
+  .atlas-option-icon {
+    width: 15px;
+  }
+  .atlas-option-icon :is(svg, img) {
+    width: 15px;
+    height: 15px;
+  }
+  .atlas-plate {
+    width: 100%;
+    max-width: none;
+    grid-template-columns: 1fr;
+  }
+  .atlas-chart {
+    padding: 14px 2px 2px;
+  }
+  .atlas-notes {
+    margin: 0;
+    padding: 17px;
+    border-top: 1px solid #475045;
+    border-left: 0;
+  }
+  .atlas-note {
+    min-height: 98px;
+  }
+  .atlas-portrait {
+    float: right;
+    width: 69px;
+    height: 59px;
+    margin: 0 0 3px 8px;
+  }
+  .atlas-note h3 {
+    font-size: 23px;
+  }
+  .atlas-note p {
+    font-size: 13px;
+  }
+  .atlas-note .atlas-direction {
+    font-size: 11px;
+    margin-bottom: 7px;
+  }
+  .atlas-controls h2 em {
+    white-space: normal;
+  }
+  .atlas-node-text {
+    font-size: 21px;
+  }
+  .atlas-core-text {
+    font-size: 25px;
+  }
+}

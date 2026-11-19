@@ -24,14 +24,16 @@ A seção abre em marfim quente (#f4f1e9). O título apresenta a origem do proce
 
 A coluna editorial dá o nome da tarefa, uma explicação e o avanço dentro das três etapas. A coluna de demonstração conserva a barra do aplicativo e a posição dos controles nas três telas. A moldura externa usa cinza quente, uma sombra larga e uma linha interna fina, como a borda de um monitor. O console tem superfície carvão (#171b1b), texto claro (#f2f1e9), ação âmbar (#ffc070) e confirmação verde (#98d6a1).
 
-O primeiro plano da primeira tela usa a sobreposição de duas pequenas interfaces de caixa. A segunda substitui essas superfícies por um emissor e três terminais conectados. A terceira concentra a leitura no recibo de confirmação e no histórico. Títulos e estados continuam em HTML e acompanham o zoom do navegador.
+A moldura externa contém duas superfícies independentes. O formulário à esquerda muda de conteúdo. A bancada de terminais à direita mantém os mesmos objetos e as mesmas conexões ao longo das três etapas. O visitante consegue acompanhar o mesmo caixa do ajuste ao histórico. Duas bordas finas fora do vidro frontal desenham os planos do chassi; ficam em rotações opostas de −0,7° e +0,55°. A camada frontal tem sombra de contato sobre o chassi.
+
+O título e os destinos vivem em HTML. O símbolo do computador reutiliza um único modelo SVG local. A primeira tela usa duas miniaturas sobrepostas para situar a mudança de densidade da lista de venda. A segunda isola o valor anterior e o novo em um manifesto curto. A terceira identifica o destino confirmado, o parâmetro aplicado e as linhas de histórico.
 
 ## Roteiro de montagem
 
 | Cena | Gatilho e ponto de atenção | Transformação e leitura final |
 | --- | --- | --- |
 | 1 · Configurar | Ao entrar, o controle Todos está selecionado. A pessoa pode escolher PDV 02 pelos controles de rádio. | O valor “Lista compacta” fica junto do escopo. O desenho da tela sustenta o sentido de visualização da venda. A legenda do destino acompanha a seleção imediatamente. |
-| 2 · Distribuir | Na leitura por rolagem, o centro do segundo capítulo se aproxima da linha de leitura. A pessoa também pode acionar Distribuir na barra do console. | O painel de destino entra em até 480 ms. Uma passagem de luz percorre a conexão em até 800 ms. Cada caixa incluído recebe “Destinatário”. A exclusão identifica um terminal como “Fora do envio”. |
+| 2 · Distribuir | Na leitura por rolagem, o centro do segundo capítulo se aproxima da linha de leitura. A pessoa também pode acionar Distribuir na barra do console. | O painel de destino entra em até 480 ms. Uma passagem de luz de 920 ms percorre cada conexão participante. O PDV 02 começa 80 ms depois do primeiro; o PDV 03, 150 ms depois. Cada caixa incluído recebe “Destinatário”. A exclusão identifica um terminal como “Fora do envio”. |
 | 3 · Confirmar | A leitura alcança o terceiro capítulo, ou a pessoa aciona Confirmar. | O traço de confirmação surge, seguido das linhas do histórico. O resumo informa a quantidade de caixas confirmados. O histórico inclui apenas quem participou daquele envio. |
 | Retorno | A pessoa sobe a página ou seleciona uma etapa anterior. | A etapa anterior volta a receber foco visual. A escolha do escopo continua válida e pode ser editada novamente. |
 
@@ -45,7 +47,7 @@ Ao mudar de escopo, as duas lâminas do desenho de venda mudam de ângulo em 420
 
 A barra de avanço abaixo dos controles escala a partir da esquerda em 450 ms. Ela ocupa um, dois ou três terços da largura conforme a etapa. O controle selecionado continua identificado por texto, cor, borda e estado acessível.
 
-O terminal participante inicia seu movimento 210 ms após a entrada da distribuição. Ele sobe de 4 px para -2 px e assenta em 560 ms. Os terminais fora do envio permanecem imóveis. Na última cena, o selo cresce de 76% a 100% e gira de -16° a 0° em 480 ms, enquanto as linhas do histórico entram com atrasos sucessivos de 80 ms.
+Selecionar somente PDV 02 eleva sua tela em 6 px, aproxima-a 32 px da câmera e aplica escala 1,06. As outras telas recuam 35 px, descem 5 px e passam a escala 0,89 com opacidade 0,48. A troca conclui em 480 ms. A porta de cada terminal continua ancorada no mesmo eixo. O traço horizontal nos monitores excluídos e a legenda “Fora do envio” distinguem o estado mesmo sem cor. Na última cena, o selo cresce de 76% a 100% e gira de -16° a 0° em 480 ms, enquanto as linhas do histórico entram com atrasos sucessivos de 80 ms.
 
 A demonstração mantém dois valores em memória, a etapa ativa (0 a 2) e o valor do grupo de rádio (todos ou caixa 02). Toda renderização das contagens e do histórico deriva desses dois valores. Alterar o escopo e retornar rapidamente à confirmação produz uma tela coerente sem aguardar a animação anterior.
 
@@ -91,12 +93,21 @@ Com movimento reduzido emulado, a propriedade computada `animation-name` do pain
 
 ### Centro geométrico dos monitores e controles
 
-O símbolo dos PDVs usa um sistema de coordenadas de 24 × 24. A tela começa em (3, 4) e mede 18 × 13. Seu centro é (12, 10,5). O pé fica abaixo da tela. O check tem extremos horizontais 8 e 16 e extremos verticais 8 e 13, com traços e terminais arredondados de espessura uniforme. Os três monitores instanciam esse mesmo símbolo.
+O modelo do monitor tem viewBox de 84 × 68. O vidro útil começa em (16,11) e mede 52 × 30, com centro em (42,26). A marca ocupa x = 34…50 e y = 20,5…31,5. A caixa delimitadora tem exatamente o mesmo centro do vidro. Ambos herdam a matriz de perspectiva plana `matrix(1 .045 -.12 1 4 0)`. Alterar o ângulo do monitor gira a marca e o vidro juntos. A haste, o pé e a sombra ficam abaixo do vidro. A marca neutra dos excluídos também está centrada em (42,26).
+
+O circuito usa o sistema 300 × 52. As três linhas saem de (150,0) e chegam a (50,52), (150,52) e (250,52), sobre o eixo de cada uma das três colunas iguais. A largura do circuito acompanha a grade. Cada ramal tem uma trilha fixa e um segundo traçado para o pacote. A distribuição individual habilita animação somente no segundo traçado do ramal 02. Quando o visitante sai da bancada ou oculta a aba, a animação CSS pausa. A configuração e o histórico continuam em memória.
 
 O selo da confirmação usa uma segunda marca vetorial. Seu traçado ocupa x de 4 a 20 e y de 7 a 17 no quadro de 24 unidades. O centro é (12, 12), coincidente com o centro do círculo. As marcas continuam legíveis quando fontes de reserva ou configurações tipográficas do sistema alteram as métricas de texto.
 
-Nos expansores das rotinas e das notas, o sinal usa dois traços perpendiculares de 12 × 2 e 2 × 12 px, ambos centrados por margens automáticas. Ao abrir, apenas o traço horizontal permanece. As três rotinas e as três releases exibidas foram medidas nos dois estados com fatores de zoom CSS de 100%, 125% e 200%. O deslocamento calculado dos centros foi 0 px nos dois eixos para os três monitores, o selo de confirmação e os traços visíveis dos seis expansores. A comparação mede a geometria antes da antisserrilha dos pixels.
+Nos expansores das rotinas e das notas, o sinal usa dois traços perpendiculares de 12 × 2 e 2 × 12 px, ambos centrados por margens automáticas. Ao abrir, apenas o traço horizontal permanece. Essa construção centraliza o sinal independentemente da fonte ou do zoom. A conferência visual deve incluir o botão fechado e o aberto.
 
 ## Entrada da moldura
 
 O contêiner do console fornece uma linha de tempo de visibilidade para a moldura. Do início até 80% da entrada, a perspectiva de 1400 px leva o painel de 13° no eixo X, −6° no Y, 28 px de deslocamento e escala 0,965 ao repouso frontal. Os controles passam a ocupar suas coordenadas finais antes de ler todo o primeiro capítulo. O efeito depende de suporte a linhas de tempo CSS e da preferência de movimento. Nos demais casos, a frente do console já aparece alinhada.
+
+
+## Composição em cada largura
+
+Acima de 650 px o conteúdo e a bancada ocupam 1 e 1,05 fração do console. Abaixo desse limite a bancada vem logo após o painel. Os três computadores continuam lado a lado. O circuito passa de 45 para 22 px de altura e cada computador passa a 52 px de largura. O foco por teclado e a ordem do histórico seguem a ordem do HTML.
+
+A revisão da V2 exercitou os dois escopos, os estados de distribuição e confirmação e os seletores por teclado em Chromium a 320, 390, 768, 900, 1024 e 1440 px. Um segundo percurso de rolagem contínua em 1440 px atravessou os capítulos 1 → 2 → 3 → 2 → 1. Na distribuição individual com movimento habilitado, os três nomes de animação computados foram, em ordem, `none`, `walk-route-send` e `none`.

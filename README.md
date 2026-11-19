@@ -1,10 +1,12 @@
 # MonaSync Site
 
-Site estático de distribuição do MonaSync para Windows, com escultura 3D de replicação, demonstração de parametrização por PDV, mapa de integrações e notas públicas de versão.
+Site estático de distribuição do MonaSync para Windows, com instalação 3D do fluxo Gestores → MonaSync → PDVs, demonstração de parametrização por PDV, mapa de integrações e notas públicas de versão.
+
+[Abrir o site do MonaSync](https://monalisa-sistemas.github.io/MonaSync-Site/)
 
 ## Prévia local
 
-Na raiz, executar `python -m http.server 4173 --bind 127.0.0.1 --directory public` e abrir [a prévia](http://127.0.0.1:4173/). O navegador carrega os recursos diretamente de `public/`. A API pública do GitHub fornece o instalador e as notas.
+Na raiz, executar `python -m http.server 4173 --bind 127.0.0.1 --directory public` e abrir [a prévia](http://127.0.0.1:4173/). O navegador carrega os recursos diretamente de `public/`. Também é possível abrir [o index local](public/index.html) diretamente pelo Explorador. A API pública do GitHub fornece a versão e as notas do último instalador completo elegível. Se a consulta falhar, a página identifica o instalador de referência.
 
 ## Caderno do site
 

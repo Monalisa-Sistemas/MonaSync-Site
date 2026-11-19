@@ -13,6 +13,8 @@
   function chooseScene(index) {
     if (active === index) return;
     active = index;
+    section.dataset.currentScene = String(index);
+    updateTargets();
     section.style.setProperty("--walk-progress", (index + 1) / panels.length);
     panels.forEach((panel, i) => {
       panel.hidden = i !== index;
@@ -28,13 +30,17 @@
     for (const terminal of section.querySelectorAll("[data-terminal]")) {
       const excluded = individual && terminal.dataset.terminal !== "2";
       terminal.toggleAttribute("data-excluded", excluded);
+      const label = ["Selecionado", "Destinatário", "Aplicada"][active];
       terminal.querySelector("small").textContent = excluded
         ? "Fora do envio"
-        : "Destinatário";
+        : label;
     }
     for (const item of section.querySelectorAll("[data-history]")) {
       item.hidden = individual && item.dataset.history !== "2";
     }
+    section.querySelector("[data-diorama-count]").textContent = individual
+      ? "1 destinatário"
+      : "3 destinatários";
     section.querySelector("[data-scope-text]").textContent = individual
       ? "PDV 02 selecionado"
       : "3 caixas selecionados";
@@ -62,7 +68,7 @@
   }
 
   function schedule() {
-    if (visible && cinematic.matches && !frame)
+    if (!document.hidden && visible && cinematic.matches && !frame)
       frame = requestAnimationFrame(followScroll);
   }
 
@@ -81,15 +87,23 @@
     .querySelector(".walk-scope")
     .addEventListener("change", updateTargets);
   chooseScene(0);
-  updateTargets();
   section.dataset.enhanced = "";
   section.querySelector(".walk-controls").hidden = false;
   section.querySelector(".walk-scope").hidden = false;
 
+  function updateVisibility() {
+    section.toggleAttribute("data-rendering", visible && !document.hidden);
+    if (visible && !document.hidden) schedule();
+    else {
+      cancelAnimationFrame(frame);
+      frame = 0;
+    }
+  }
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
-    schedule();
+    updateVisibility();
   }).observe(grid);
+  document.addEventListener("visibilitychange", updateVisibility);
   addEventListener("scroll", schedule, { passive: true });
   addEventListener("resize", schedule, { passive: true });
   cinematic.addEventListener("change", schedule);

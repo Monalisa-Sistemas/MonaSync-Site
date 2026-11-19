@@ -33,15 +33,28 @@
             { opacity: 1, offset: 0.8 },
             { strokeDashoffset: -100, opacity: 0 },
           ],
-          { duration: travelTime, delay: i * 560, easing: "ease-in-out" },
+          {
+            duration: travelTime,
+            delay: i * travelTime,
+            easing: "ease-in-out",
+          },
         ),
       );
     }
     if (selected === "pdv") {
-      const receiver = section.querySelector('[data-atlas-ports="pdv"] circle:last-child');
-      if (receiver.animate) animations.push(receiver.animate([
-        {stroke: "#ffe9a7", strokeWidth: 4.5}, {stroke: "#b19f7a", strokeWidth: 1.3}
-      ], {duration: 180, delay: travelTime - 30, easing: "ease-out"}));
+      const receiver = section.querySelector(
+        '[data-atlas-ports="pdv"] circle:last-child',
+      );
+      if (receiver.animate)
+        animations.push(
+          receiver.animate(
+            [
+              { stroke: "#ffe9a7", strokeWidth: 4.5 },
+              { stroke: "#b19f7a", strokeWidth: 1.3 },
+            ],
+            { duration: 180, delay: travelTime - 30, easing: "ease-out" },
+          ),
+        );
     }
   }
 
@@ -50,16 +63,25 @@
     cancelAnimationFrame(replayFrame);
     replayFrame = requestAnimationFrame(traceSelectedRoute);
   }
+  section.dataset.interactive = "";
+  section.querySelector(".atlas-chart").addEventListener("click", (event) => {
+    const device = event.target.closest(".atlas-node, .atlas-core");
+    if (!device) return;
+    const key = device.dataset.atlasNode || "monasync";
+    section.querySelector('input[value="' + key + '"]').click();
+  });
   section.addEventListener("change", replay);
   section.addEventListener("click", replay);
   reduced.addEventListener("change", stop);
   document.addEventListener("visibilitychange", () => {
+    section.toggleAttribute("data-in-view", visible && !document.hidden);
     if (document.hidden) stop();
   });
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(
       ([entry]) => {
         visible = entry.isIntersecting;
+        section.toggleAttribute("data-in-view", visible && !document.hidden);
         if (!visible) stop();
         if (visible && !entered) {
           entered = true;

@@ -10,6 +10,7 @@ O mapa representa capacidades do software. Sua fonte de dados é a documentaçã
 
 | Controle | Conteúdo transportado | Origem | Passagem | Destino do trecho apresentado |
 | --- | --- | --- | --- | --- |
+| MonaSync | Visão geral dos parâmetros, cadastros e vendas | Núcleo local | — | O inspetor apresenta o papel do console |
 | Gestores | Produtos, preços e regras fiscais | Gestores | MonaSync | PDV que recebe carga ou replicação |
 | Monalisa PDV | Lotes de vendas do caixa | PDV | — | MonaSync, onde o operador consulta os documentos |
 | SincData | Vendas, itens e pagamentos | MonaSync | — | SincData |
@@ -21,7 +22,7 @@ O fluxo de **iFood** cobre a chegada de um pedido. O MonaSync recebe e persiste 
 
 ## Composição da placa
 
-A grade de desenho mede 640 × 350 unidades. O mapa mantém sua proporção quando o contêiner muda de largura. Uma legenda fora da superfície vetorial usa texto HTML e acompanha o zoom do navegador.
+A placa usa coordenadas de projeto com origem em (0,0). O enquadramento `viewBox="-4 -17 648 372"` reserva folga acima dos rótulos e abaixo dos objetos. O mapa mantém sua proporção quando o contêiner muda de largura. Uma legenda fora da superfície vetorial usa texto HTML e acompanha o zoom do navegador.
 
 | Elemento | Coordenada ou medida | Decisão de leitura |
 | --- | --- | --- |
@@ -42,7 +43,17 @@ As trilhas secundárias terminam antes das peças e permanecem em baixo contrast
 | SincData | (508, 268) | (378, 203) | +1/2 |
 | iFood | (132, 268) | (262, 203) | −1/2 |
 
-Os quatro terminais reutilizam a mesma face de 80 × 40 unidades, com origem local no centro. A transformação isométrica leva o eixo horizontal do ícone ao vetor (1, 0,5) e o vertical a (−1, 0,5). Antes da projeção, o desenho de cada pictograma é transladado pelo próprio centro geométrico. Isso compensa, por exemplo, a altura assimétrica da cloche de delivery. O PDV usa uma miniatura WebP de 96 px do ícone configurado como fonte do launcher, exibido também ao lado do seletor Monalisa PDV. [Fonte do ícone do aplicativo](https://github.com/Monalisa-Sistemas/MonalisaPdv/blob/main/assets/icon/icon.png) · [Configuração do launcher](https://github.com/Monalisa-Sistemas/MonalisaPdv/blob/main/pubspec.yaml)
+Os quatro equipamentos usam docas de 80 × 40 unidades. A carcaça que recebe foco pode se elevar e crescer. As docas e as portas são externas a essa transformação. O painel de detalhes amplia o mesmo grupo vetorial por referência local com `<use>`. Uma alteração no equipamento se reflete na bancada e na ampliação.
+
+| Peça | Construção visual | Ponto de atenção |
+| --- | --- | --- |
+| Gestores | Três cadernos de cadastro empilhados, com lombadas e páginas de tons diferentes | Identificar a origem da carga de produtos |
+| Monalisa PDV | Monitor inclinado, pé metálico, tela com ícone oficial do aplicativo e linhas de itens | Associar o ramo ao caixa físico e ao envio das vendas |
+| SincData | Cilindros sobrepostos, bordas elípticas e indicadores na lateral | Distinguir o destino das vendas e dos pagamentos |
+| iFood | Impressora de balcão com pedido saindo da fenda | Associar o ramo ao pedido recebido e à preparação no PDV |
+| MonaSync | Base, aletas de dissipação e tampa com setas sincronizadas | Ler o mediador como a peça central durante a inspeção |
+
+O PDV usa uma miniatura WebP de 96 px do ícone configurado como fonte do launcher. [Ícone do aplicativo](https://github.com/Monalisa-Sistemas/MonalisaPdv/blob/main/assets/icon/icon.png) · [Configuração do launcher](https://github.com/Monalisa-Sistemas/MonalisaPdv/blob/main/pubspec.yaml)
 
 ### Cor e material
 
@@ -59,9 +70,9 @@ Os quatro terminais reutilizam a mesma face de 80 × 40 unidades, com origem loc
 
 ## Comportamento e tempo
 
-1. A página inicia com Gestores selecionado. O HTML já traz as quatro explicações e as trilhas estão desenhadas.
+1. A página inicia com Gestores selecionado. O HTML já traz as cinco explicações e as trilhas estão desenhadas.
 2. Quando pelo menos 16% da seção intersectam a janela, o primeiro percurso ganha um pulso. Esse disparo de entrada é único na visita.
-3. Nos percursos de cadastro, integração de vendas e delivery, cada trecho dura 760 ms. Em percursos com passagem pelo núcleo, o segundo começa após 560 ms. Na seleção Monalisa PDV, a venda percorre o ramo do caixa até o MonaSync em 460 ms. A porta de recepção ganha um realce de 180 ms iniciado no instante 430 ms.
+3. Nos percursos de cadastro, integração de vendas e delivery, cada trecho dura 760 ms. Em percursos com passagem pelo núcleo, o segundo começa após 760 ms, quando a transferência chega ao núcleo. Na seleção Monalisa PDV, a venda percorre o ramo do caixa até o MonaSync em 460 ms. A porta de recepção ganha um realce de 180 ms iniciado no instante 430 ms.
 4. O trecho revela o pulso nos primeiros 15% da duração, mantém a luz até 80% e volta à opacidade zero. A rota âmbar fica desenhada.
 5. Uma nova seleção cancela o pulso anterior e começa o percurso selecionado no próximo quadro. Clicar novamente no mesmo radio reproduz o envio. Eventos de clique e mudança do mesmo gesto são reunidos em um único disparo.
 6. A saída da área visível, o ocultamento da aba e a ativação de movimento reduzido cancelam os pulsos.
@@ -72,13 +83,13 @@ A implementação usa `pathLength="100"` nos trajetos. O comprimento normalizado
 
 ## Layout e acesso
 
-- No desktop a coluna de controles recebe 0,73 fração para cada 1,3 fração da placa. O espaço entre elas acompanha a janela, entre 35 e 88 px.
-- Até 960 px o mapa conserva duas colunas quando há espaço. Até 760 px o painel passa para baixo e as quatro escolhas formam uma grade de duas colunas.
-- Em telas estreitas o complemento curto de cada seletor sai da linha. Nomes de sistemas continuam visíveis e a legenda de percurso oferece a descrição completa.
-- Os controles têm no mínimo 50 px de altura no desktop e 45 px no celular. A borda de foco externa tem 2 px e não depende da cor da seleção.
+- Em tela ampla o título e a instrução ficam acima de uma barra de cinco seletores. A placa abaixo divide 1,8 fração para a bancada e 0,75 para o inspetor. Cada seleção atualiza a miniatura ampliada, o título da função, a direção dos dados e o contexto operacional.
+- A partir de 761 px a legenda aparece ao lado da placa. Até 760 px as cinco escolhas se distribuem em duas filas. O mapa e o inspetor passam a compor uma pilha; o objeto ampliado ocupa 69 × 59 px ao lado do título. A altura mínima dos seletores é de 57 px no desktop e 41 px no celular.
+- A projeção do diagrama mantém os nomes e as oito portas no mesmo plano durante todas as seleções. Só a carcaça escolhida cresce 10% e sobe duas unidades em 450 ms. O retrato do equipamento entra em 500 ms. O SVG inteiro permanece sem transformação CSS para que a composição em perspectiva preserve a nitidez das letras.
+- A preferência de movimento reduzido elimina as inclinações e as animações. Os rótulos e as docas selecionadas continuam legíveis. Tocar em uma peça na placa aciona o mesmo radio que seu seletor em HTML.
 - Radios nativos compartilham um nome e uma legenda de grupo. Tab chega ao grupo, as setas do teclado alternam a escolha e Tab segue para a próxima área interativa da página.
 - A placa gráfica é ilustrativa para leitores de tela. Os nomes, o percurso e a descrição ficam em HTML, e a legenda selecionada integra uma região `aria-live="polite"`.
-- O CSS seleciona a rota pelo estado nativo do radio. Sem JavaScript, a seleção e a leitura continuam disponíveis em navegadores com `:has()`. Sem esse seletor, os quatro textos permanecem no documento visível.
+- O CSS seleciona a rota pelo estado nativo do radio. Sem JavaScript, a seleção e a leitura continuam disponíveis em navegadores com `:has()`. Sem esse seletor, os cinco textos permanecem no documento visível.
 - Não há fonte remota, imagem de terceiros, solicitação ao GitHub nem pacote JavaScript específico para o diagrama. [Estilos da placa e dos controles](../public/mapa.css)
 
 ## Casos de aceite
@@ -88,14 +99,15 @@ A implementação usa `pathLength="100"` nos trajetos. O comprimento normalizado
 | Entrar pelo topo da seção | O caminho dourado vai do Gestores ao MonaSync e continua em direção ao PDV. Dois trechos ativos. |
 | Escolher Monalisa PDV após Gestores | O ramo do caixa passa a apontar para o centro. O texto trata dos lotes e documentos da venda. Um trecho ativo. |
 | Escolher SincData | A ponta da seta fica junto ao destino inferior direito. A legenda cita itens e pagamentos. Um trecho ativo. |
+| Escolher MonaSync | O inspetor mostra o núcleo e o inspetor descreve as operações locais. As quatro trilhas fixas permanecem visíveis. |
 | Escolher iFood | A luz parte do canto inferior esquerdo e chega ao PDV via MonaSync. A descrição atribui o aceite ao PDV. Dois trechos ativos. |
 | Alternar rapidamente os controles | A legenda acompanha a última seleção. Os pulsos anteriores se encerram. |
 | Navegar com setas do teclado | A escolha atual recebe foco visível e a legenda correspondente aparece. |
-| Desativar JavaScript | Os quatro radios continuam selecionáveis e suas descrições continuam consultáveis. |
+| Desativar JavaScript | Os cinco radios continuam selecionáveis e suas descrições continuam consultáveis. |
 | Preferir movimento reduzido | O destaque muda em clique ou teclado, e a seção mantém zero animações ativas. |
 | Abrir a 320 px | A página não ganha rolagem horizontal. Os nomes dos quatro sistemas permanecem disponíveis nos controles. |
 
-A verificação isolada deste componente passou em Chromium com larguras de 320, 375, 390, 700, 768, 960 e 1280 px. O ensaio também conferiu as quatro escolhas, o número de trechos ativos, o teclado e a preferência de movimento com e sem JavaScript. Uma captura adicional em 1440 px serviu para revisar os rótulos e a hierarquia da placa. A revisão integrada deve conferir a passagem da demonstração para o mapa e do mapa para as versões.
+A revisão V2 usou Chromium a 320, 390, 768, 900, 1024 e 1440 px. Em cada largura, foram selecionados os cinco painéis e o monitor do PDV diretamente no desenho. A seleção ativou exatamente a legenda esperada; a bancada, a barra de seletores e o inspetor couberam na largura disponível. A inspeção visual em 390 e 1440 px verificou a composição do equipamento e sua ampliação no inspetor.
 
 ## Montagem progressiva do núcleo
 
@@ -103,7 +115,7 @@ Na entrada do gráfico, a camada intermediária parte de −3 unidades de desloc
 
 ### Conferência de alinhamento no navegador
 
-1. Obter a caixa de cada pictograma com `getBBox()`. Projetar seu centro e o da face pelo respectivo `getScreenCTM()`, retornando ambos ao sistema do SVG. Em Chromium, o maior desvio entre os quatro pares ficou abaixo de 0,000001 unidade.
+1. Selecionar cada equipamento, esperar o equipamento estabilizar e conferir que os conectores continuam sobre o substrato fixo. O aparelho e seu retrato precisam exibir a mesma geometria. A posição vertical da face depende do equipamento. O apoio continua centralizado na doca.
 2. Consultar o início e o fim dos cinco caminhos com `getPointAtLength()`. Comparar com as oito portas da tabela, incluindo o percurso inverso do PDV. As coordenadas coincidiram em todos os casos.
 3. Projetar os dois contatos de cada ramo e o centro do terminal nas larguras de 320, 390, 768 e 1440 px. Em todos os tamanhos a distância perpendicular do contato ao eixo do ramo ficou abaixo da tolerância de 0,02 px.
 4. Selecionar Monalisa PDV, conferir a duração do pulso de 460 ms e inspecionar o quadro de 240 ms. Clicar no mesmo controle para confirmar o reinício. Selecionar outra rota com movimento reduzido e verificar o encerramento dos pulsos.
