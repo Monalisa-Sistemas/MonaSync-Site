@@ -12,7 +12,14 @@
     <link rel="icon" href="./assets/mona.webp" />
     <link rel="stylesheet" href="./style.css" />
     <script src="./releases.js" defer></script>
+    <link rel="stylesheet" href="./demo.css" />
+    <link rel="stylesheet" href="./mapa.css" />
     <script src="./scene.js" defer></script>
+    <link rel="stylesheet" href="./venda.css" />
+    <script src="./venda.js" defer></script>
+    <script src="./demo.js" defer></script>
+    <script src="./mapa.js" defer></script>
+    <script src="./rotinas.js" defer></script>
   </head>
   <body id="inicio">
     <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols">
@@ -133,7 +140,8 @@
         stroke-linejoin="round"
       >
         <rect x="3" y="4" width="18" height="13" rx="2" />
-        <path d="M8 21h8m-4-4v4m-5-10 2 2 4-4" />
+        <path d="M8 21h8M12 17v4" />
+        <path d="M8 10.5 10.5 13 16 8" />
       </symbol>
       <symbol
         id="i-pause"
@@ -203,7 +211,8 @@
           />Mona<span>Sync</span></a
         >
         <nav aria-label="Navegação principal">
-          <a href="#recursos">Recursos</a><a href="#integracoes">Integrações</a
+          <a href="#recursos">Demonstração</a
+          ><a href="#integracoes">Integrações</a
           ><a href="#versoes">Notas de versão</a>
         </nav>
         <a
@@ -219,6 +228,22 @@
     </header>
     <main id="principal">
       <section class="hero" aria-labelledby="titulo">
+        <picture class="hero-studio" aria-hidden="true"
+          ><source
+            media="(max-width: 700px)"
+            srcset="./assets/circuito-mobile.webp" />
+          <img
+            alt=""
+            width="1760"
+            height="749"
+            fetchpriority="high"
+            src="./assets/circuito-1120.webp"
+            srcset="
+              ./assets/circuito-1120.webp 1120w,
+              ./assets/circuito-1760.webp 1760w
+            "
+            sizes="100vw"
+        /></picture>
         <div class="wrap hero-inner">
           <div class="hero-copy">
             <a class="version-chip" href="#versoes"
@@ -247,7 +272,7 @@
                 </svg>
                 <span id="download-label">Baixar para Windows</span></a
               ><a class="text-link" href="#recursos"
-                >Conhecer recursos
+                >Ver demonstração
                 <svg
                   width="16"
                   height="16"
@@ -269,8 +294,7 @@
             class="sculpture"
             aria-label="Duas setas em rotação representam a replicação de dados entre a gestão e os PDVs."
           >
-            <div class="stage-grid" aria-hidden="true"></div>
-            <div class="orbit" aria-hidden="true"></div>
+            <div class="reflected-light" aria-hidden="true"></div>
             <div class="art">
               <img
                 class="poster"
@@ -280,9 +304,30 @@
                 alt=""
               /><canvas aria-hidden="true"></canvas>
             </div>
-            <figcaption>
-              <span class="live-line"></span> Ciclo de replicação
+            <div class="sale-demo" data-phase="received" aria-hidden="true">
+              <svg class="sale-wire" fill="none">
+                <path class="sale-track"></path>
+                <path class="sale-trail" pathLength="1"></path>
+                <g class="sale-packet">
+                  <path d="M-6-8h12v16l-2-1.5L2 8 0 6.5-2 8l-2-1.5L-6 8z" fill="#ffdc99" stroke="#ad681c"></path>
+                  <path d="M-3-4h6m-6 3h6m-6 3h4" stroke="#603c1b" stroke-linecap="round"></path>
+                </g>
+              </svg>
+              <div class="sale-pos">
+                <span class="sale-title"><svg width="16" height="16"><use href="#i-pdv"/></svg> PDV 02</span>
+                <span class="sale-item">Venda #1042</span><strong class="sale-amount">R$ 24,90</strong>
+                <span class="sale-pos-state">Venda concluída</span>
+              </div>
+              <div class="sale-hub">
+                <span class="sale-title"><img src="./assets/mona.webp" width="17" height="17" alt=""> MonaSync</span>
+                <span class="sale-hub-state">Venda recebida</span>
+              </div>
+            </div>
+            <figcaption class="sale-toolbar">
+              <span class="sale-legend">Venda ilustrativa</span>
+              <button class="sale-replay" type="button" hidden><svg width="14" height="14" aria-hidden="true"><use href="#i-sync"/></svg> Repetir venda</button>
             </figcaption>
+            <span class="sale-sr">Demonstração de uma venda de R$ 24,90 concluída no PDV 02 e recebida pelo MonaSync.</span>
             <button
               class="motion"
               type="button"
@@ -298,117 +343,683 @@
           </figure>
         </div>
       </section>
-      <section
-        id="integracoes"
-        class="partners"
-        aria-label="Integrações do MonaSync"
-      >
-        <div class="wrap partner-row">
-          <h2>Integrações</h2>
-          <span
-            ><svg width="26" height="26" aria-hidden="true" focusable="false">
-              <use href="#i-layers" /></svg
-            >Gestores</span
-          ><span
-            ><svg width="27" height="27" aria-hidden="true" focusable="false">
-              <use href="#i-pdv" /></svg
-            >Monalisa PDV</span
-          ><span
-            ><svg width="24" height="24" aria-hidden="true" focusable="false">
-              <use href="#i-db" /></svg
-            >SincData</span
-          ><span class="ifood">iFood</span>
-        </div>
-      </section>
-      <section id="recursos" class="features">
+      <section id="recursos" class="walkthrough" aria-labelledby="walk-title">
         <div class="wrap">
-          <p class="section-label"><i></i> Recursos</p>
-          <h2>O controle da loja em um só lugar<span>.</span></h2>
-          <div class="feature-grid">
-            <article>
-              <div class="feature-icon">
-                <svg
-                  width="26"
-                  height="26"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.65"
-                  aria-hidden="true"
-                >
-                  <path d="M3 6h7m4 0h7M3 12h12m4 0h2M3 18h3m4 0h11" />
-                  <circle cx="12" cy="6" r="2" />
-                  <circle cx="17" cy="12" r="2" />
-                  <circle cx="8" cy="18" r="2" />
-                </svg>
+          <div class="walk-intro">
+            <div>
+              <p class="walk-kicker">Parametrização de PDVs</p>
+              <h2 id="walk-title">
+                Da configuração<br /><em>à confirmação.</em>
+              </h2>
+            </div>
+            <p>
+              Uma alteração percorre os caixas da loja. Explore cada etapa e
+              escolha quais terminais recebem a configuração.
+            </p>
+          </div>
+          <div class="walk-grid">
+            <div class="walk-chapters">
+              <article class="walk-chapter" data-chapter="0">
+                <div>
+                  <p class="walk-step"><span>01</span> Configurar</p>
+                  <h3>Escolha o alcance.</h3>
+                  <p>
+                    Defina um padrão para a loja ou personalize um único caixa.
+                    Neste exemplo, a visualização da venda muda para lista
+                    compacta.
+                  </p>
+                </div>
+              </article>
+              <article class="walk-chapter" data-chapter="1">
+                <div>
+                  <p class="walk-step"><span>02</span> Distribuir</p>
+                  <h3>Envie aos caixas certos.</h3>
+                  <p>
+                    O MonaSync distribui a configuração aos PDVs compatíveis. O
+                    destino de cada envio acompanha a seleção feita no console.
+                  </p>
+                </div>
+              </article>
+              <article class="walk-chapter" data-chapter="2">
+                <div>
+                  <p class="walk-step"><span>03</span> Confirmar</p>
+                  <h3>Acompanhe o retorno.</h3>
+                  <p>
+                    Confira quais terminais aplicaram a alteração. O histórico
+                    reúne as confirmações de cada caixa incluído no envio.
+                  </p>
+                </div>
+              </article>
+            </div>
+            <div class="walk-stage">
+              <div class="walk-shell">
+                <div class="walk-console">
+                  <div class="walk-brandbar">
+                    <span
+                      ><img
+                        src="./assets/mona.webp"
+                        alt=""
+                        width="22"
+                        height="22"
+                      />MonaSync</span
+                    ><span>Demonstração</span>
+                  </div>
+                  <div
+                    class="walk-controls"
+                    aria-label="Etapas da demonstração"
+                    role="group"
+                    hidden
+                  >
+                    <button
+                      type="button"
+                      data-scene="0"
+                      aria-controls="walk-panel-0"
+                      aria-pressed="true"
+                    >
+                      <span>01</span>Configurar</button
+                    ><button
+                      type="button"
+                      data-scene="1"
+                      aria-controls="walk-panel-1"
+                      aria-pressed="false"
+                    >
+                      <span>02</span>Distribuir</button
+                    ><button
+                      type="button"
+                      data-scene="2"
+                      aria-controls="walk-panel-2"
+                      aria-pressed="false"
+                    >
+                      <span>03</span>Confirmar
+                    </button>
+                  </div>
+                  <div class="walk-panels">
+                    <div id="walk-panel-0" class="walk-panel">
+                      <div class="walk-screen-head">
+                        <p>Configurações / PDVs</p>
+                        <h4>Parâmetros de venda</h4>
+                      </div>
+                      <div class="walk-config-layout">
+                        <div class="walk-setting">
+                          <span>Visualização da venda</span
+                          ><strong>Lista compacta</strong
+                          ><small>Anterior <b>Lista</b></small>
+                        </div>
+                        <div class="walk-stack" aria-hidden="true">
+                          <div class="walk-slip back"></div>
+                          <div class="walk-slip front">
+                            <div>Venda <i></i></div>
+                            <span><b></b><i></i></span
+                            ><span><b></b><i></i></span
+                            ><span><b></b><i></i></span>
+                            <div class="walk-total"><b></b><i></i></div>
+                          </div>
+                        </div>
+                      </div>
+                      <fieldset class="walk-scope" hidden>
+                        <legend>Aplicar configuração em</legend>
+                        <label
+                          ><input
+                            type="radio"
+                            name="walk-scope"
+                            value="all"
+                            checked
+                          />Todos os PDVs</label
+                        ><label
+                          ><input
+                            type="radio"
+                            name="walk-scope"
+                            value="one"
+                          />Apenas PDV 02</label
+                        >
+                      </fieldset>
+                      <div class="walk-result">
+                        <svg
+                          width="16"
+                          height="16"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <use href="#i-pdv" /></svg
+                        ><span data-scope-text>3 caixas selecionados</span>
+                      </div>
+                    </div>
+                    <div id="walk-panel-1" class="walk-panel">
+                      <div class="walk-screen-head">
+                        <p>Distribuição / Destinatários</p>
+                        <h4>Envio da configuração</h4>
+                      </div>
+                      <div class="walk-routing">
+                        <div class="walk-origin">
+                          <svg
+                            width="17"
+                            height="17"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <use href="#i-layers" />
+                          </svg>
+                          MonaSync
+                        </div>
+                        <div class="walk-bus" aria-hidden="true"></div>
+                        <div class="walk-devices">
+                          <div class="walk-device" data-terminal="1">
+                            <div class="walk-wire" aria-hidden="true"></div>
+                            <div class="walk-terminal">
+                              <svg
+                                width="30"
+                                height="30"
+                                aria-hidden="true"
+                                focusable="false"
+                              >
+                                <use href="#i-pdv" />
+                              </svg>
+                            </div>
+                            <strong>PDV 01</strong><small>Destinatário</small>
+                          </div>
+                          <div class="walk-device" data-terminal="2">
+                            <div class="walk-wire" aria-hidden="true"></div>
+                            <div class="walk-terminal">
+                              <svg
+                                width="30"
+                                height="30"
+                                aria-hidden="true"
+                                focusable="false"
+                              >
+                                <use href="#i-pdv" />
+                              </svg>
+                            </div>
+                            <strong>PDV 02</strong><small>Destinatário</small>
+                          </div>
+                          <div class="walk-device" data-terminal="3">
+                            <div class="walk-wire" aria-hidden="true"></div>
+                            <div class="walk-terminal">
+                              <svg
+                                width="30"
+                                height="30"
+                                aria-hidden="true"
+                                focusable="false"
+                              >
+                                <use href="#i-pdv" />
+                              </svg>
+                            </div>
+                            <strong>PDV 03</strong><small>Destinatário</small>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="walk-result">
+                        <svg
+                          width="16"
+                          height="16"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <use href="#i-sync" /></svg
+                        ><span data-send-text
+                          >Envio para 3 caixas compatíveis</span
+                        >
+                      </div>
+                    </div>
+                    <div id="walk-panel-2" class="walk-panel">
+                      <div class="walk-screen-head">
+                        <p>Terminais / Histórico</p>
+                        <h4>Retorno dos caixas</h4>
+                      </div>
+                      <div class="walk-receipt">
+                        <div class="walk-seal" aria-hidden="true">
+                          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" focusable="false">
+                            <path d="M4 12 9 17 20 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                          </svg>
+                        </div>
+                        <div>
+                          <strong data-confirm-text>3 caixas confirmados</strong
+                          ><small>Visualização da venda atualizada</small>
+                        </div>
+                      </div>
+                      <ul
+                        class="walk-history"
+                        aria-label="Histórico de confirmações"
+                      >
+                        <li data-history="1">
+                          <span
+                            class="walk-history-dot"
+                            aria-hidden="true"
+                          ></span
+                          ><strong>PDV 01</strong><span>Lista compacta</span
+                          ><b>Aplicada</b>
+                        </li>
+                        <li data-history="2">
+                          <span
+                            class="walk-history-dot"
+                            aria-hidden="true"
+                          ></span
+                          ><strong>PDV 02</strong><span>Lista compacta</span
+                          ><b>Aplicada</b>
+                        </li>
+                        <li data-history="3">
+                          <span
+                            class="walk-history-dot"
+                            aria-hidden="true"
+                          ></span
+                          ><strong>PDV 03</strong><span>Lista compacta</span
+                          ><b>Aplicada</b>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <h3>Parametrização centralizada</h3>
-              <p>
-                Defina parâmetros gerais ou específicos por caixa, envie as
-                configurações aos PDVs e acompanhe a confirmação de cada
-                terminal.
-              </p>
-            </article>
-            <article>
-              <div class="feature-icon">
-                <svg
-                  width="26"
-                  height="26"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <use href="#i-sync" />
-                </svg>
-              </div>
-              <h3>Sincronização de cadastros</h3>
-              <p>
-                Distribua produtos, preços e regras fiscais do Gestores para os
-                PDVs, com carga completa ou atualização incremental.
-              </p>
-            </article>
-            <article>
-              <div class="feature-icon">
-                <svg
-                  width="26"
-                  height="26"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <use href="#i-terminal" />
-                </svg>
-              </div>
-              <h3>Monitoramento dos caixas</h3>
-              <p>
-                Veja quais terminais estão online, acompanhe a última carga e
-                consulte as pendências de cada ponto de venda.
-              </p>
-            </article>
-            <article>
-              <div class="feature-icon">
-                <svg
-                  width="26"
-                  height="26"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <use href="#i-receipt" />
-                </svg>
-              </div>
-              <h3>Integração de vendas</h3>
-              <p>
-                Envie vendas, itens e pagamentos ao SincData. Consulte
-                documentos e reprocesse os envios que precisam de atenção.
-              </p>
-            </article>
+            </div>
           </div>
         </div>
       </section>
+
+      <section
+        class="integration-atlas"
+        id="integracoes"
+        aria-labelledby="atlas-titulo"
+      >
+        <div class="wrap atlas-layout">
+          <fieldset class="atlas-controls">
+            <legend class="atlas-sr">
+              Selecione um sistema para explorar sua integração
+            </legend>
+            <p class="section-label"><i></i> Integrações</p>
+            <h2 id="atlas-titulo">Os caminhos <br /><em>da operação.</em></h2>
+            <p class="atlas-instruction">
+              Escolha um sistema para seguir o caminho dos dados.
+            </p>
+            <div class="atlas-options">
+              <label
+                ><input
+                  type="radio"
+                  name="atlas-rota"
+                  value="gestores"
+                  checked
+                  aria-controls="atlas-info-gestores"
+                /><span class="atlas-option"
+                  ><span class="atlas-option-icon"
+                    ><svg
+                      width="19"
+                      height="19"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.55"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"
+                      /></svg></span
+                  ><strong>Gestores</strong><small>Cadastros</small
+                  ><span class="atlas-arr" aria-hidden="true">↗</span></span
+                ></label
+              >
+              <label
+                ><input
+                  type="radio"
+                  name="atlas-rota"
+                  value="pdv"
+                  aria-controls="atlas-info-pdv"
+                /><span class="atlas-option"
+                  ><span class="atlas-option-icon"
+                    ><img src="./assets/monalisa-pdv.webp" width="21" height="21" alt=""/></span
+                  ><strong>Monalisa PDV</strong><small>Vendas do caixa</small
+                  ><span class="atlas-arr" aria-hidden="true">↗</span></span
+                ></label
+              >
+              <label
+                ><input
+                  type="radio"
+                  name="atlas-rota"
+                  value="sincdata"
+                  aria-controls="atlas-info-sincdata"
+                /><span class="atlas-option"
+                  ><span class="atlas-option-icon"
+                    ><svg
+                      width="19"
+                      height="19"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.55"
+                      aria-hidden="true"
+                    >
+                      <ellipse cx="12" cy="5" rx="8" ry="3" />
+                      <path
+                        d="M4 5v7c0 4 16 4 16 0V5M4 12v6c0 4 16 4 16 0v-6"
+                      /></svg></span
+                  ><strong>SincData</strong><small>Envio de vendas</small
+                  ><span class="atlas-arr" aria-hidden="true">↗</span></span
+                ></label
+              >
+              <label
+                ><input
+                  type="radio"
+                  name="atlas-rota"
+                  value="ifood"
+                  aria-controls="atlas-info-ifood"
+                /><span class="atlas-option"
+                  ><span class="atlas-option-icon"
+                    ><svg
+                      width="19"
+                      height="19"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.55"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M3 16h18M5 16a7 7 0 0 1 14 0M10.5 7h3M3 20h18"
+                      /></svg></span
+                  ><strong>iFood</strong><small>Pedidos de delivery</small
+                  ><span class="atlas-arr" aria-hidden="true">↗</span></span
+                ></label
+              >
+            </div>
+          </fieldset>
+          <div class="atlas-plate">
+            <div class="atlas-chart" aria-hidden="true">
+              <svg
+                viewBox="0 0 640 350"
+                class="atlas-graphic"
+                role="presentation"
+                fill="none"
+              >
+                <defs>
+                  <pattern
+                    id="atlas-grid"
+                    x="0"
+                    y="0"
+                    width="28"
+                    height="28"
+                    patternUnits="userSpaceOnUse"
+                  >
+                    <path
+                      d="M14 11v6m-3-3h6"
+                      stroke="#8e927c"
+                      stroke-opacity=".18"
+                      stroke-width=".8"
+                    />
+                  </pattern>
+                  <linearGradient
+                    id="atlas-metal"
+                    x1=".1"
+                    y1=".1"
+                    x2=".9"
+                    y2=".85"
+                    gradientUnits="objectBoundingBox"
+                  >
+                    <stop stop-color="#4d5043" />
+                    <stop offset=".35" stop-color="#2a302a" />
+                    <stop offset="1" stop-color="#181e1a" />
+                  </linearGradient>
+                  <linearGradient id="atlas-edge" x1="0" x2="1" y1="0" y2="1">
+                    <stop stop-color="#e6c584" />
+                    <stop offset=".45" stop-color="#715635" />
+                    <stop offset=".72" stop-color="#f0af58" />
+                    <stop offset="1" stop-color="#705335" />
+                  </linearGradient>
+                  <marker id="atlas-head" viewBox="-8 -6 16 12" refX="0" refY="0" markerWidth="13" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+                    <path d="M-6-4.5 2 0l-8 4.5" stroke="#111812" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M-6-4.5 2 0l-8 4.5" stroke="#ffe2ab" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  </marker>
+                  <path id="atlas-inGestores" d="M132 80 216 122 262 145" pathLength="100"/>
+                  <path id="atlas-outPdv" d="M378 145 462 103 508 80" pathLength="100"/>
+                  <path id="atlas-inPdv" d="M508 80 424 122 378 145" pathLength="100"/>
+                  <path id="atlas-outSincdata" d="M378 203 462 245 508 268" pathLength="100"/>
+                  <path id="atlas-inIfood" d="M132 268 216 226 262 203" pathLength="100"/>
+                  <path id="atlas-terminal-face" d="M0-20 40 0 0 20-40 0Z"/>
+                  <path id="atlas-terminal-side" d="M-40 0 0 20 40 0v6L0 26-40 6Z"/>
+                </defs>
+                <rect width="640" height="350" fill="url(#atlas-grid)"/>
+                <g class="atlas-engraving" stroke="#76735b" opacity=".28" stroke-width=".85">
+                  <path d="m43 166 28-14h39l26-13m-87 34 25-13h34l25-12M465 54l-26 13h-40l-22 11M461 49l-25 12h-41l-17 9M205 266l30 15h52l40 20M206 274l22 11h48l37 19M486 178h44l24 12h45m-111-20h49l24 12h38"/>
+                </g>
+                <g class="atlas-core">
+                  <ellipse cx="320" cy="201" rx="110" ry="31" fill="#080c09" opacity=".74"/>
+                  <path d="M204 174 320 232 436 174v7l-116 58-116-58Z" fill="#171d18" stroke="#5c634f"/>
+                  <path d="M320 116 436 174 320 232 204 174Z" fill="#2b3228" stroke="#6a705d"/>
+                  <g class="atlas-assembly atlas-mid">
+                    <path d="M240 174 320 134 400 174v8l-80 40-80-40Z" fill="#262f26" stroke="#69705d"/>
+                    <path d="M240 174 320 214 400 174" stroke="#d99a4b" stroke-width="2.2"/>
+                  </g>
+                  <g class="atlas-assembly atlas-cap">
+                    <path d="M252 160 320 126 388 160v12l-68 34-68-34Z" fill="#242b23" stroke="#696b55"/>
+                    <path class="atlas-core-face" d="M320 126 388 160 320 194 252 160Z" fill="url(#atlas-metal)" stroke="url(#atlas-edge)" stroke-width="1.7"/>
+                    <g class="atlas-mark" transform="matrix(1 .5 -1 .5 320 160)" stroke="#efb565" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M-15-2a16 16 0 0 1 25-12l5 3m0-9v9H6M15 2A16 16 0 0 1-10 14l-5-3m0 9v-9h9"/>
+                    </g>
+                  </g>
+                </g>
+                <g class="atlas-node" data-atlas-node="gestores" transform="translate(112 70)">
+                  <use href="#atlas-terminal-side" class="atlas-node-side"/>
+                  <use href="#atlas-terminal-face" class="atlas-node-face"/>
+                  <g class="atlas-node-icon" transform="matrix(1 .5 -1 .5 0 0)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <g transform="translate(-12 -12)"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></g>
+                  </g>
+                  <text class="atlas-node-text" x="0" y="-32" text-anchor="middle">Gestores</text>
+                </g>
+                <g class="atlas-node" data-atlas-node="pdv" transform="translate(528 70)">
+                  <use href="#atlas-terminal-side" class="atlas-node-side"/>
+                  <use href="#atlas-terminal-face" class="atlas-node-face"/>
+                  <g class="atlas-node-icon" transform="matrix(1 .5 -1 .5 0 0)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <g transform="translate(-12 -12)"><image href="./assets/monalisa-pdv.webp" width="24" height="24"/></g>
+                  </g>
+                  <text class="atlas-node-text" x="0" y="-32" text-anchor="middle">Monalisa PDV</text>
+                </g>
+                <g class="atlas-node" data-atlas-node="sincdata" transform="translate(528 278)">
+                  <use href="#atlas-terminal-side" class="atlas-node-side"/>
+                  <use href="#atlas-terminal-face" class="atlas-node-face"/>
+                  <g class="atlas-node-icon" transform="matrix(1 .5 -1 .5 0 0)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <g transform="translate(-12 -11.5)"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 4 16 4 16 0V5M4 12v6c0 4 16 4 16 0v-6"/></g>
+                  </g>
+                  <text class="atlas-node-text" x="0" y="46" text-anchor="middle">SincData</text>
+                </g>
+                <g class="atlas-node" data-atlas-node="ifood" transform="translate(112 278)">
+                  <use href="#atlas-terminal-side" class="atlas-node-side"/>
+                  <use href="#atlas-terminal-face" class="atlas-node-face"/>
+                  <g class="atlas-node-icon" transform="matrix(1 .5 -1 .5 0 0)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <g transform="translate(-12 -13.5)"><path d="M3 16h18M5 16a7 7 0 0 1 14 0M10.5 7h3M3 20h18"/></g>
+                  </g>
+                  <text class="atlas-node-text" x="0" y="46" text-anchor="middle">iFood</text>
+                </g>
+                <g class="atlas-track" stroke="#697260" stroke-width="1.7">
+                  <use href="#atlas-inGestores"/>
+                  <use href="#atlas-outPdv"/>
+                  <use href="#atlas-outSincdata"/>
+                  <use href="#atlas-inIfood"/>
+                </g>
+                <g class="atlas-signal" data-atlas-route="gestores">
+                  <use href="#atlas-inGestores" class="atlas-lit" marker-mid="url(#atlas-head)"/>
+                  <use href="#atlas-inGestores" class="atlas-packet"/>
+                  <use href="#atlas-outPdv" class="atlas-lit" marker-mid="url(#atlas-head)"/>
+                  <use href="#atlas-outPdv" class="atlas-packet"/>
+                </g>
+                <g class="atlas-signal" data-atlas-route="pdv">
+                  <use href="#atlas-inPdv" class="atlas-lit" marker-mid="url(#atlas-head)"/>
+                  <use href="#atlas-inPdv" class="atlas-packet"/>
+                </g>
+                <g class="atlas-signal" data-atlas-route="sincdata">
+                  <use href="#atlas-outSincdata" class="atlas-lit" marker-mid="url(#atlas-head)"/>
+                  <use href="#atlas-outSincdata" class="atlas-packet"/>
+                </g>
+                <g class="atlas-signal" data-atlas-route="ifood">
+                  <use href="#atlas-inIfood" class="atlas-lit" marker-mid="url(#atlas-head)"/>
+                  <use href="#atlas-inIfood" class="atlas-packet"/>
+                  <use href="#atlas-outPdv" class="atlas-lit" marker-mid="url(#atlas-head)"/>
+                  <use href="#atlas-outPdv" class="atlas-packet"/>
+                </g>
+                <g class="atlas-ports" stroke="#b19f7a" stroke-width="1.3" fill="#232b22">
+                  <g data-atlas-ports="gestores"><circle cx="132" cy="80" r="2.7"/><circle cx="262" cy="145" r="2.7"/></g>
+                  <g data-atlas-ports="pdv"><circle cx="508" cy="80" r="2.7"/><circle cx="378" cy="145" r="2.7"/></g>
+                  <g data-atlas-ports="sincdata"><circle cx="508" cy="268" r="2.7"/><circle cx="378" cy="203" r="2.7"/></g>
+                  <g data-atlas-ports="ifood"><circle cx="132" cy="268" r="2.7"/><circle cx="262" cy="203" r="2.7"/></g>
+                </g>
+                <text class="atlas-core-text" x="320" y="265" text-anchor="middle">MonaSync</text>
+              </svg>
+            </div>
+            <div class="atlas-notes" aria-live="polite" aria-atomic="true">
+              <div
+                class="atlas-note"
+                id="atlas-info-gestores"
+                data-atlas-note="gestores"
+              >
+                <p class="atlas-direction">Gestores → MonaSync → PDV</p>
+                <p>
+                  Produtos, preços e regras fiscais saem do Gestores. O MonaSync
+                  reúne as alterações e as distribui aos terminais por carga ou
+                  replicação.
+                </p>
+              </div>
+              <div class="atlas-note" id="atlas-info-pdv" data-atlas-note="pdv">
+                <p class="atlas-direction">PDV → MonaSync</p>
+                <p>
+                  Os caixas enviam seus lotes de vendas ao MonaSync. No console,
+                  é possível consultar documentos, itens e pagamentos e
+                  acompanhar tentativas de envio.
+                </p>
+              </div>
+              <div
+                class="atlas-note"
+                id="atlas-info-sincdata"
+                data-atlas-note="sincdata"
+              >
+                <p class="atlas-direction">MonaSync → SincData</p>
+                <p>
+                  O MonaSync encaminha vendas, itens e pagamentos ao SincData.
+                  As pendências podem ser consultadas e reenviadas pelo console.
+                </p>
+              </div>
+              <div
+                class="atlas-note"
+                id="atlas-info-ifood"
+                data-atlas-note="ifood"
+              >
+                <p class="atlas-direction">iFood → MonaSync → PDV</p>
+                <p>
+                  Com a integração habilitada, o MonaSync recebe os pedidos do
+                  iFood. O aceite e o avanço do preparo acontecem no PDV.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="field" id="rotina" aria-labelledby="field-title">
+        <div class="wrap">
+          <div class="field-heading">
+            <div>
+              <p class="section-label"><i></i> Recursos da plataforma</p>
+              <h2 id="field-title">Na rotina <em>da loja.</em></h2>
+            </div>
+            <p>
+              Do cupom emitido no caixa à recuperação do banco local, explore as
+              ferramentas que sustentam a operação.
+            </p>
+          </div>
+          <div class="field-grid">
+            <details class="field-card">
+              <summary>
+                <span class="field-photo"
+                  ><img
+                    src="./assets/rotina-venda.webp"
+                    width="650"
+                    height="650"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Mão de um operador retirando um cupom da impressora do caixa." /></span
+                ><span class="field-name"
+                  >Vendas e conciliação<span
+                    class="field-toggle"
+                    aria-hidden="true"
+                  ></span
+                ></span>
+              </summary>
+              <p>
+                Consulte uma venda por período ou PDV, abra itens e pagamentos e
+                reenvie ao SincData os registros que precisam de conciliação.
+                <a class="sale-jump" href="#inicio">Ver o envio do PDV ao MonaSync ↑</a>
+              </p>
+            </details>
+            <details class="field-card">
+              <summary>
+                <span class="field-photo"
+                  ><img
+                    src="./assets/rotina-delivery.webp"
+                    width="650"
+                    height="650"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Pedido sendo embalado no balcão de retirada de um restaurante." /></span
+                ><span class="field-name"
+                  >Delivery e impressão<span
+                    class="field-toggle"
+                    aria-hidden="true"
+                  ></span
+                ></span>
+              </summary>
+              <p>
+                Acompanhe o pedido da cozinha à entrega. Configure as regras de
+                impressão por origem, grupo ou produto para encaminhar cada
+                ficha ao destino certo.
+              </p>
+            </details>
+            <details class="field-card">
+              <summary>
+                <span class="field-photo"
+                  ><img
+                    src="./assets/rotina-backup.webp"
+                    width="650"
+                    height="650"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Detalhe de conexões e cabos em um gabinete de infraestrutura." /></span
+                ><span class="field-name"
+                  >Backup e restauração<span
+                    class="field-toggle"
+                    aria-hidden="true"
+                  ></span
+                ></span>
+              </summary>
+              <p>
+                Agende a cópia de segurança do banco local ou gere uma cópia
+                manual. Quando precisar recuperar a operação, use a restauração
+                guiada do MonaSync.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
       <section id="versoes" class="releases">
         <div class="wrap release-layout">
           <div>
             <p class="section-label"><i></i> Atualizações</p>
-            <h2>Notas de versão<span>.</span></h2>
-            <p>Veja o que mudou nas últimas versões do MonaSync.</p>
+            <h2>Notas <em>de versão.</em></h2>
+            <p>
+              Consulte as mudanças de cada versão e baixe o instalador completo
+              para Windows.
+            </p>
+            <div class="release-kit">
+              <svg aria-hidden="true" width="29" height="29">
+                <use href="#i-windows" />
+              </svg>
+              <div>
+                <strong id="kit-version">MonaSync para Windows</strong
+                ><span id="kit-file">Instalador oficial · x64</span>
+              </div>
+              <a
+                class="kit-download"
+                data-download
+                href="https://github.com/Monalisa-Sistemas/MonaSync-Updates/releases/latest"
+                aria-label="Baixar instalador do MonaSync para Windows"
+                ><svg width="20" height="20" aria-hidden="true">
+                  <use href="#i-down" /></svg
+              ></a>
+            </div>
             <a
               class="text-link"
               href="https://github.com/Monalisa-Sistemas/MonaSync-Updates/releases"

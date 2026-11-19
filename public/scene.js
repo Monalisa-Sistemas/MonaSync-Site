@@ -2,7 +2,8 @@
 (() => {
   const stage = document.querySelector(".sculpture");
   const canvas = stage.querySelector("canvas");
-  const button = stage.querySelector("button");
+  const hero = stage.closest(".hero");
+  const button = stage.querySelector(".motion");
   const preference = matchMedia("(prefers-reduced-motion: reduce)");
   let paused = preference.matches;
   let renderer,
@@ -10,6 +11,8 @@
     last = 0,
     time = 0,
     visible = false,
+    scrollProgress = 0,
+    scrollDirty = true,
     target = 0,
     tilt = 0;
 
@@ -139,19 +142,19 @@
       attribute vec3 position, normal;
       uniform vec3 angles;
       uniform vec2 viewScale;
-      varying vec3 n, pos;
+      varying vec3 n, pos, localPosition;
       mat3 rx(float a){float c=cos(a),s=sin(a);return mat3(1,0,0,0,c,s,0,-s,c);}
       mat3 ry(float a){float c=cos(a),s=sin(a);return mat3(c,0,-s,0,1,0,s,0,c);}
       mat3 rz(float a){float c=cos(a),s=sin(a);return mat3(c,s,0,-s,c,0,0,0,1);}
       void main(){
         mat3 m=ry(angles.y)*rx(angles.x)*rz(angles.z);
-        pos=m*position; n=m*normal;
+        pos=m*position; n=m*normal; localPosition=position;
         float w=7.8-pos.z;
         gl_Position=vec4(pos.xy*viewScale+vec2(0.,0.24), w-2.0, w);
       }`;
     const frag = `
       precision mediump float;
-      varying vec3 n,pos;
+      varying vec3 n,pos,localPosition;
       float light(vec3 r,vec3 d,float p){return pow(max(dot(r,normalize(d)),0.0),p);}
       void main(){
         vec3 N=normalize(n), V=normalize(vec3(0.,0.,7.8)-pos), R=reflect(-V,N);
@@ -165,7 +168,8 @@
         metal+=vec3(1.35,.90,.42)*strip;
         metal+=vec3(.37,.17,.043)*rim;
         metal+=vec3(.26,.135,.037)*max(N.z,0.0)*(1.1+pos.x*.26);
-        metal*=.82+.18*smoothstep(-1.,1.,pos.z);
+        float brushed = 0.984 + 0.016*sin(length(localPosition.xy)*145.0);
+        metal*=brushed*(.82+.18*smoothstep(-1.,1.,pos.z));
         gl_FragColor=vec4(1.0-exp(-1.36*metal),1.);
       }`;
     const prog = gl.createProgram();
@@ -212,9 +216,9 @@
       gl.uniform2f(scale, 3.08 * Math.min(1, h / w), 3.08 * Math.min(1, w / h));
       gl.uniform3f(
         angles,
-        -0.49 + 0.04 * Math.sin(time * 0.2),
+        -0.49 - scrollProgress * 0.48 + 0.04 * Math.sin(time * 0.2),
         -0.25 + tilt,
-        0.36 + time * 0.29,
+        0.36 + time * 0.29 + scrollProgress * 1.05,
       );
       gl.drawElements(gl.TRIANGLES, mesh.indices.length, gl.UNSIGNED_SHORT, 0);
     };
@@ -223,6 +227,7 @@
     frame = 0;
     if (!visible || document.hidden || paused || !renderer) return;
     if (!last || now - last >= 1000 / 30) {
+      if (scrollDirty) readScroll();
       time += last ? Math.min((now - last) / 1000, 0.08) : 0;
       last = now;
       tilt += (target - tilt) * 0.08;
@@ -231,8 +236,25 @@
     }
     frame = requestAnimationFrame(draw);
   }
+  function readScroll() {
+    if (!visible || paused || document.hidden || preference.matches) return;
+    scrollDirty = false;
+    const bounds = hero.getBoundingClientRect();
+    scrollProgress = Math.max(0, Math.min(1, -bounds.top / bounds.height));
+    hero.style.setProperty("--floor-scale", String(1 + scrollProgress * 0.055));
+    hero.style.setProperty("--arrow-descent", scrollProgress * 100 + "px");
+    hero.style.setProperty(
+      "--reflection-scale",
+      String(1 + scrollProgress * 0.6),
+    );
+    hero.style.setProperty(
+      "--reflection-opacity",
+      String(0.35 + scrollProgress * 0.4),
+    );
+  }
   function refresh() {
     cancelAnimationFrame(frame);
+    stage.dispatchEvent(new CustomEvent("scenepause", { detail: paused }));
     last = 0;
     if (visible && !document.hidden && !paused && !renderer)
       renderer = createRenderer();
@@ -242,10 +264,13 @@
     }
     button.setAttribute(
       "aria-label",
-      paused ? "Reproduzir animação 3D" : "Pausar animação 3D",
+      paused
+        ? "Reproduzir animações da abertura"
+        : "Pausar animações da abertura",
     );
     button.title = button.getAttribute("aria-label");
     button.dataset.paused = String(paused);
+    readScroll();
     if (visible && !document.hidden && !paused)
       frame = requestAnimationFrame(draw);
   }
@@ -256,6 +281,17 @@
   });
   preference.addEventListener("change", () => {
     paused = preference.matches;
+    if (paused) {
+      scrollProgress = 0;
+      for (const property of [
+        "--floor-scale",
+        "--arrow-descent",
+        "--reflection-scale",
+        "--reflection-opacity",
+      ])
+        hero.style.removeProperty(property);
+      canvas.classList.remove("ready");
+    }
     refresh();
   });
   stage.addEventListener("pointermove", (e) => {
@@ -282,6 +318,11 @@
     refresh();
   });
   document.addEventListener("visibilitychange", refresh);
+  function markScrollDirty() {
+    scrollDirty = true;
+  }
+  window.addEventListener("scroll", markScrollDirty, { passive: true });
+  window.addEventListener("resize", markScrollDirty, { passive: true });
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     refresh();

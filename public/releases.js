@@ -88,10 +88,10 @@
       const date = document.createElement("time");
       date.dateTime = row.date;
       date.textContent = dateFormat.format(new Date(row.date));
-      const plus = document.createElement("span");
-      plus.className = "plus";
-      plus.ariaHidden = "true";
-      summary.append("MonaSync " + row.version, date, plus);
+      const toggle = document.createElement("span");
+      toggle.className = "release-toggle";
+      toggle.setAttribute("aria-hidden", "true");
+      summary.append("MonaSync " + row.version, date, toggle);
       const body = document.createElement("div");
       body.className = "release-body";
       notes(row.body, body);
@@ -108,6 +108,19 @@
     current = row;
     lastCheck = Date.now();
     for (const link of links) link.href = row?.url || page + "/latest";
+    document
+      .querySelector(".version-chip")
+      .toggleAttribute("data-confirmed", Boolean(row));
+    document.getElementById("kit-version").textContent = row
+      ? "MonaSync " + row.version
+      : "MonaSync para Windows";
+    const fileSize = row
+      ? (row.size / 1e6).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) +
+        " MB"
+      : "";
+    document.getElementById("kit-file").textContent = row
+      ? "Windows x64 · " + fileSize
+      : "Instalador oficial · x64";
     document.getElementById("version-chip").textContent = row
       ? "Versão " + row.version + " disponível"
       : "Canal estável";
@@ -115,9 +128,7 @@
       ? "Baixar para Windows"
       : "Abrir download oficial";
     document.getElementById("file-info").textContent = row
-      ? "Instalador .exe · " +
-        (row.size / 1e6).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) +
-        " MB"
+      ? "Instalador .exe · " + fileSize
       : "Instalador .exe";
   }
   function latest() {
@@ -144,6 +155,7 @@
       : [];
     if (latestRow)
       rows = [latestRow, ...rows.filter((r) => r.tag !== latestRow.tag)];
+    status.textContent = "";
     if (!history || !rows.length) {
       try {
         const saved = await json("./notes.json");
