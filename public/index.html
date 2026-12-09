@@ -24,7 +24,7 @@
     <script src="./rotinas.js" defer></script>
   </head>
   <body id="inicio">
-    <form id="baixar-monasync" action="./baixar.html" method="get" data-reference-tag="1.1.82" hidden></form>
+    <form id="baixar-monasync" action="./baixar.html" method="get" data-reference-tag="1.1.109" hidden></form>
     <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols">
       <symbol
         id="i-down"
@@ -234,7 +234,7 @@
         <div class="wrap hero-inner">
           <div class="hero-copy">
             <a class="version-chip" href="#versoes"
-              ><i></i><span id="version-chip">Versão 1.1.82</span
+              ><i></i><span id="version-chip">Versão 1.1.109</span
               ><svg width="12" height="12" aria-hidden="true" focusable="false">
                 <use href="#i-external" /></svg
             ></a>
@@ -272,7 +272,7 @@
                 <use href="#i-windows" />
               </svg>
               <span>Windows x64</span><b>·</b
-              ><span id="file-info">Instalador .exe · 173,7 MB</span>
+              ><span id="file-info">Instalador .exe · 195,1 MB</span>
             </div>
           </div>
           <figure class="sculpture instrument" aria-label="Núcleo de sincronização entre o Gestores e os pontos de venda">
@@ -949,8 +949,8 @@
                 <use href="#i-windows" />
               </svg>
               <div>
-                <strong id="kit-version">MonaSync 1.1.82</strong
-                ><span id="kit-file">Windows x64 · 173,7 MB</span>
+                <strong id="kit-version">MonaSync 1.1.109</strong
+                ><span id="kit-file">Windows x64 · 195,1 MB</span>
               </div>
               <button
                 class="kit-download"
@@ -964,7 +964,7 @@
           </div>
           <div>
             <p id="release-status" role="status"></p>
-            <div id="release-list"><details open=""><summary>MonaSync 1.1.82<time datetime="2026-11-19T01:00:02.0000000Z">18 de nov. de 2026</time><span class="release-toggle" aria-hidden="true"></span></summary><div class="release-body"><p>Build 125.</p><ul><li>A carga geral registra interrupções e permite ao PDV cancelar uma carga confirmada em andamento. O acompanhamento mostra a situação de cada caixa.</li><li>A replicação rápida atualiza as referências fiscais dos produtos quando as respectivas regras mudam no Gestores.</li><li>A integração de vendas trata a precisão dos valores dos itens e a identificação fiscal do destinatário ao conciliar a venda com o documento original.</li></ul></div></details><details><summary>MonaSync 1.1.81<time datetime="2026-11-18T19:18:45.0000000Z">18 de nov. de 2026</time><span class="release-toggle" aria-hidden="true"></span></summary><div class="release-body"><p>Build 124.</p><ul><li>O atualizador tenta outro processo confiável do Windows quando a cópia temporária fica presa a um grupo de processos. A elevação via UAC e a verificação de isolamento continuam obrigatórias antes de iniciar a cópia.</li><li>As configurações dos PDVs permitem enviar parâmetros gerais e por terminal, acompanhar a confirmação, consultar o histórico e configurar integrações. O terminal precisa oferecer suporte aos parâmetros para aplicá-los.</li><li>A conciliação de configurações trata conflitos e evita repetições do mesmo diagnóstico no heartbeat.</li><li>A recepção e a publicação fiscal preservam separadamente a desoneração de ICMS e a de ICMS-ST informadas pela venda.</li></ul></div></details><details><summary>MonaSync 1.1.80<time datetime="2026-11-18T01:34:38.0000000Z">17 de nov. de 2026</time><span class="release-toggle" aria-hidden="true"></span></summary><div class="release-body"><p>Build 123.</p><ul><li>A carga geral e a replicação enviam a opção de fracionamento da unidade base do produto. Mudanças nessa opção chegam pela replicação. Um PDV compatível lê fracionar. O valor true permite quantidade fracionada e false exige quantidade inteira. Se a origem ainda não tiver essa informação, prevalece a regra anterior do caixa. Produtos já armazenados recebem o campo na importação. Uma carga geral do cadastro de origem atualiza o catálogo inteiro. A opção expBalanca continua indicando exportação para a balança.</li><li>O Scalar inclui um guia de integração, exemplos de chamadas e instruções de recuperação para os fluxos de PDV, vendas, orçamentos, trocas, delivery, impressão e backup. As regras são apresentadas em linguagem de negócio.</li><li>A edição e a validação do parcelamento TEF foram reorganizadas, preservando as regras de pagamento.</li></ul></div></details></div>
+            <div id="release-list"><details open=""><summary>MonaSync 1.1.109<time datetime="2026-12-09T19:12:17Z">09 de dez. de 2026</time><span class="release-toggle" aria-hidden="true"></span></summary><div class="release-body"><p>Build 152.</p><ul><li>A carga de cat&#225;logo preserva o hist&#243;rico de tabelas de pre&#231;o inativas ou exclu&#237;das. A sincroniza&#231;&#227;o registra as altera&#231;&#245;es ap&#243;s confirmar a grava&#231;&#227;o.</li><li>A tela de formas de pagamento deixa mais claras as op&#231;&#245;es de credi&#225;rio, parcelamento e financiamento.</li><li>Ingredientes longos das receitas s&#227;o armazenados sem corte. Se uma receita tiver um erro de grava&#231;&#227;o recuper&#225;vel, a carga registra a pend&#234;ncia, preserva a receita anterior e grava os demais dados.</li></ul></div></details><details><summary>MonaSync 1.1.108<time datetime="2026-12-09T02:12:55Z">08 de dez. de 2026</time><span class="release-toggle" aria-hidden="true"></span></summary><div class="release-body"><p>Build 151.</p><p>A atualiza&#231;&#227;o 1.1.108 melhora a publica&#231;&#227;o de vendas e documentos fiscais no SincData, reduzindo republica&#231;&#245;es e preservando as informa&#231;&#245;es originais de autoriza&#231;&#227;o. Tamb&#233;m corrige a navega&#231;&#227;o nas telas de Cozinha e Auditoria de Mesas do Restaurante.</p></div></details><details><summary>MonaSync 1.1.107<time datetime="2026-12-08T16:10:10Z">08 de dez. de 2026</time><span class="release-toggle" aria-hidden="true"></span></summary><div class="release-body"><p>Build 150.</p><ul><li>Libera devolu&#231;&#245;es de vendas com autoriza&#231;&#227;o fiscal comprovada pelo XML original, com a confer&#234;ncia fiscal registrada.</li><li>Reduz o uso de recursos enquanto o MonaSync est&#225; ocioso, principalmente em computadores com pouca mem&#243;ria. As mudan&#231;as cobrem o Console, a impress&#227;o, o iFood e as rotinas de sincroniza&#231;&#227;o.</li><li>Inclui informa&#231;&#245;es sobre espa&#231;o ocupado pelo banco no pacote de diagn&#243;stico.</li></ul></div></details></div>
           </div>
         </div>
       </section>

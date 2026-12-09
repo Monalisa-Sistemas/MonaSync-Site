@@ -1,26 +1,26 @@
 [
   {
-    "tag": "1.1.82",
-    "version": "1.1.82",
-    "date": "2026-11-19T01:00:02.0000000Z",
-    "body": "# MonaSync 1.1.82\n\nBuild 125.\n\n- A carga geral registra interrupções e permite ao PDV cancelar uma carga confirmada em andamento. O acompanhamento mostra a situação de cada caixa.\n- A replicação rápida atualiza as referências fiscais dos produtos quando as respectivas regras mudam no Gestores.\n- A integração de vendas trata a precisão dos valores dos itens e a identificação fiscal do destinatário ao conciliar a venda com o documento original.",
-    "size": 173741382,
-    "url": "https://github.com/Monalisa-Sistemas/MonaSync-Updates/releases/download/1.1.82/MonaSync-Setup-1.1.82.exe"
+    "tag": "1.1.109",
+    "version": "1.1.109",
+    "date": "2026-12-09T19:12:17Z",
+    "body": "Build 152.\n\n- A carga de catálogo preserva o histórico de tabelas de preço inativas ou excluídas. A sincronização registra as alterações após confirmar a gravação.\n- A tela de formas de pagamento deixa mais claras as opções de crediário, parcelamento e financiamento.\n- Ingredientes longos das receitas são armazenados sem corte. Se uma receita tiver um erro de gravação recuperável, a carga registra a pendência, preserva a receita anterior e grava os demais dados.",
+    "size": 195095595,
+    "url": "https://github.com/Monalisa-Sistemas/MonaSync-Updates/releases/download/1.1.109/MonaSync-Setup-1.1.109.exe"
   },
   {
-    "tag": "1.1.81",
-    "version": "1.1.81",
-    "date": "2026-11-18T19:18:45.0000000Z",
-    "body": "# MonaSync 1.1.81\r\n\r\nBuild 124.\r\n\r\n- O atualizador tenta outro processo confiável do Windows quando a cópia\r\n  temporária fica presa a um grupo de processos. A elevação via UAC e a\r\n  verificação de isolamento continuam obrigatórias antes de iniciar a cópia.\r\n- As configurações dos PDVs permitem enviar parâmetros gerais e por terminal,\r\n  acompanhar a confirmação, consultar o histórico e configurar integrações.\r\n  O terminal precisa oferecer suporte aos parâmetros para aplicá-los.\r\n- A conciliação de configurações trata conflitos e evita repetições do mesmo\r\n  diagnóstico no heartbeat.\r\n- A recepção e a publicação fiscal preservam separadamente a desoneração\r\n  de ICMS e a de ICMS-ST informadas pela venda.",
-    "size": 173732707,
-    "url": "https://github.com/Monalisa-Sistemas/MonaSync-Updates/releases/download/1.1.81/MonaSync-Setup-1.1.81.exe"
+    "tag": "1.1.108",
+    "version": "1.1.108",
+    "date": "2026-12-09T02:12:55Z",
+    "body": "Build 151.\n\nA atualização 1.1.108 melhora a publicação de vendas e documentos fiscais no SincData, reduzindo republicações e preservando as informações originais de autorização. Também corrige a navegação nas telas de Cozinha e Auditoria de Mesas do Restaurante.",
+    "size": 194903546,
+    "url": "https://github.com/Monalisa-Sistemas/MonaSync-Updates/releases/download/1.1.108/MonaSync-Setup-1.1.108.exe"
   },
   {
-    "tag": "1.1.80",
-    "version": "1.1.80",
-    "date": "2026-11-18T01:34:38.0000000Z",
-    "body": "# MonaSync 1.1.80\r\n\r\nBuild 123.\r\n\r\n- A carga geral e a replicação enviam a opção de fracionamento da unidade base\r\n  do produto. Mudanças nessa opção chegam pela replicação. Um PDV compatível\r\n  lê `fracionar`. O valor `true` permite quantidade fracionada e `false` exige quantidade\r\n  inteira. Se a origem ainda não tiver essa informação, prevalece a regra\r\n  anterior do caixa. Produtos já armazenados recebem o campo na importação.\r\n  Uma carga geral do cadastro de origem atualiza o catálogo inteiro. A opção\r\n  `expBalanca` continua indicando exportação para a balança.\r\n- O Scalar inclui um guia de integração, exemplos de chamadas e instruções de\r\n  recuperação para os fluxos de PDV, vendas, orçamentos, trocas, delivery,\r\n  impressão e backup. As regras são apresentadas em linguagem de negócio.\r\n- A edição e a validação do parcelamento TEF foram reorganizadas,\r\n  preservando as regras de pagamento.",
-    "size": 173449174,
-    "url": "https://github.com/Monalisa-Sistemas/MonaSync-Updates/releases/download/1.1.80/MonaSync-Setup-1.1.80.exe"
+    "tag": "1.1.107",
+    "version": "1.1.107",
+    "date": "2026-12-08T16:10:10Z",
+    "body": "Build 150.\n\n- Libera devoluções de vendas com autorização fiscal comprovada pelo XML original, com a conferência fiscal registrada.\n- Reduz o uso de recursos enquanto o MonaSync está ocioso, principalmente em computadores com pouca memória. As mudanças cobrem o Console, a impressão, o iFood e as rotinas de sincronização.\n- Inclui informações sobre espaço ocupado pelo banco no pacote de diagnóstico.",
+    "size": 195034620,
+    "url": "https://github.com/Monalisa-Sistemas/MonaSync-Updates/releases/download/1.1.107/MonaSync-Setup-1.1.107.exe"
   }
 ]
