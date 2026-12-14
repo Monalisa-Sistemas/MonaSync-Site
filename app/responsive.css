@@ -1,0 +1,96 @@
+/* Keep every chapter reachable when six labels cannot fit side by side. */
+@media (max-width: 1000px) {
+  nav button {
+    min-width: 32px;
+    min-height: 36px;
+    font-size: 13px;
+  }
+  nav button:not([aria-current]) span {
+    display: none;
+  }
+  nav button:not([aria-current])::before {
+    content: attr(data-order);
+    font-family: Space, sans-serif;
+  }
+}
+@media (max-width: 790px) and (min-aspect-ratio: 114/100) {
+  main {
+    --side: 3.5vw;
+  }
+  .logo {
+    font-size: 18px;
+    gap: 6px;
+  }
+  .about {
+    font-size: 11px;
+    padding: 0 10px;
+    gap: 3px;
+    min-height: 34px;
+  }
+  nav {
+    gap: 0.5vw;
+  }
+  nav button {
+    font-size: 12px;
+    min-width: 29px;
+  }
+  article {
+    left: 5vw;
+  }
+}
+@media (max-width: 640px) and (min-aspect-ratio: 114/100) {
+  .about {
+    font-size: 0;
+    gap: 0;
+    padding: 0 7px;
+  }
+  header {
+    top: 1vh;
+  }
+  .logo {
+    font-size: 16px;
+  }
+  footer {
+    font-size: 11px;
+  }
+  article p {
+    font-size: 12px;
+    line-height: 1.25;
+  }
+  .motion {
+    font-size: 11px;
+  }
+}
+@media (max-height: 700px) and (max-aspect-ratio: 114/100) {
+  header {
+    top: 1svh;
+  }
+  nav {
+    top: max(39px, 6svh);
+  }
+  nav button {
+    min-height: 30px;
+    font-size: 12px;
+  }
+  article {
+    top: 14svh;
+  }
+  article .cta {
+    bottom: max(44px, 8svh);
+    padding: 0.6em 1.25em;
+  }
+  footer {
+    bottom: 0;
+  }
+}
+@media (min-aspect-ratio: 21/10) and (min-height: 551px) {
+  article {
+    left: 12vw;
+  }
+  article p {
+    font-size: min(1.38vw, 2.6vh);
+  }
+  .cta {
+    font-size: min(1.1vw, 2.2vh);
+  }
+}

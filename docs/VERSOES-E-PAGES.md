@@ -8,7 +8,7 @@
 | Monalisa-Sistemas/MonaSync | Código do produto. O site usa somente recursos públicos no navegador. |
 | Monalisa-Sistemas/MonaSync-Site | Repositório autorizado para hospedagem pública do site. O workflow de Pages publica somente a pasta public. |
 
-O workflow existente publica a pasta `public/` com acionamento manual. O desenvolvimento e os ensaios desta revisão ocorrem em localhost. A configuração do destino do site não altera o repositório que hospeda os binários.
+O workflow existente publica a pasta `out/` com acionamento manual. O desenvolvimento e os ensaios desta revisão ocorrem em localhost. A configuração do destino do site não altera o repositório que hospeda os binários.
 
 ## Escolha da versão
 
@@ -53,7 +53,7 @@ O HTML já contém os três painéis de referência para acesso pelo arquivo loc
 
 Na raiz do site, executar `python -m http.server 4173 --bind 127.0.0.1 --directory public`. Os caminhos relativos do HTML, fontes, imagens, scripts e `notes.json` permitem o funcionamento sob o subdiretório de um repositório Pages.
 
-A publicação aprovada utiliza o workflow manual da branch main de Monalisa-Sistemas/MonaSync-Site. O artefato contém somente public/. Os executáveis continuam no canal de distribuição. [GitHub Pages com workflow próprio](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
+A publicação aprovada utiliza o workflow manual da branch main de Monalisa-Sistemas/MonaSync-Site. O artefato contém somente out/. Os executáveis continuam no canal de distribuição. [GitHub Pages com workflow próprio](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
 
 ## Resultado da verificação local da V2
 
