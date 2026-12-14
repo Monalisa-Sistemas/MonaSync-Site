@@ -1,0 +1,376 @@
+@import "lenis/dist/lenis.css";
+@font-face {
+  font-family: Manrope;
+  src: url(../public/assets/manrope.woff2);
+  font-display: swap;
+}
+@font-face {
+  font-family: Space;
+  src: url(../public/assets/space-grotesk.woff2);
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font:
+    500 16px Manrope,
+    Arial,
+    sans-serif;
+  background: #f3f1eb;
+}
+button {
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+button:focus-visible {
+  outline: 3px solid #e79024;
+  outline-offset: 5px;
+}
+#story {
+  height: 660vh;
+}
+main {
+  --fg: #101618;
+  --bg: #f3f1eb;
+  --accent: #f29522;
+  --side: 5.3vw;
+  position: fixed;
+  inset: 0;
+  color: var(--fg);
+  background: var(--bg);
+  isolation: isolate;
+}
+main.dark {
+  --fg: #f5f4ef;
+  --bg: #0e1315;
+}
+.stage {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+header,
+footer {
+  position: absolute;
+  left: var(--side);
+  right: var(--side);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+header {
+  top: 4.3vh;
+}
+.logo {
+  font-size: clamp(21px, 2vw, 34px);
+  font-weight: 850;
+  letter-spacing: -0.05em;
+}
+.logo span {
+  background: url(../public/icon_512.png) center/105%;
+  border-radius:50%;
+  width: 1.54em;
+  aspect-ratio: 1;
+}
+nav {
+  display: flex;
+  gap: 1.55vw;
+}
+nav button,
+.about {
+  font-size: clamp(13px, 1vw, 18px);
+  font-weight: 700;
+  min-height: 42px;
+}
+nav button {
+  position: relative;
+  opacity: 0.65;
+}
+nav button[aria-current],
+nav button:hover {
+  opacity: 1;
+}
+nav button[aria-current]:after {
+  content: "";
+  height: 2px;
+  position: absolute;
+  bottom: 1px;
+  left: 0;
+  right: 0;
+  background: var(--accent);
+}
+.about {
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  border-radius: 40px;
+  padding: 0 19px;
+}
+article {
+  position: absolute;
+  top: 50%;
+  left: 7.7vw;
+  transform: translateY(calc(-49% - var(--fade, 0) * 20px));
+  opacity: calc(1 - var(--fade, 0));
+  width: 43vw;
+}
+.tag,
+.count {
+  font:
+    650 clamp(11px, 0.91vw, 17px) Space,
+    sans-serif;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+.tag {
+  text-transform: uppercase;
+  letter-spacing: 0.145em;
+}
+.tag i {
+  width: 9px;
+  height: 9px;
+  border-radius: 100%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px #f2952224;
+  margin-left: 4px;
+}
+h1 {
+  font-size: min(8.55vw, 14.25vh);
+  line-height: 0.99;
+  letter-spacing: -0.061em;
+  word-spacing: 0.04em;
+  font-weight: 720;
+  margin: 0.27em 0 0.26em -0.048em;
+}
+article:not([data-step="0"]) h1 {
+  font-size: min(7vw, 12vh);
+}
+em {
+  font-style: normal;
+  color: var(--accent);
+}
+p {
+  font-size: clamp(16px, 1.41vw, 27px);
+  line-height: 1.56;
+  max-width: 24em;
+  opacity: 0.77;
+  margin: 0 0 1.7em;
+  letter-spacing: -0.012em;
+}
+.cta {
+  border-radius: 50px;
+  color: var(--bg);
+  background: var(--fg);
+  font-weight: 720;
+  font-size: clamp(14px, 1.1vw, 20px);
+  padding: 1.15em 1.65em;
+  gap: 1.65em;
+}
+.cta svg {
+  color: var(--accent);
+}
+.cta:hover,
+.about:hover {
+  background: var(--accent);
+  color: #101618;
+}
+.cta:hover svg {
+  color: inherit;
+}
+footer {
+  bottom: 4vh;
+}
+.count {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.track {
+  height: 2px;
+  width: clamp(90px, 11vw, 220px);
+  background: color-mix(in srgb, currentColor 19%, transparent);
+}
+.track div {
+  height: 100%;
+  width: calc(16.67% + var(--progress, 0) * 83.33%);
+  background: var(--accent);
+}
+.count span {
+  opacity: 0.6;
+}
+.motion {
+  font-size: 13px;
+  font-weight: 650;
+  min-height: 40px;
+}
+.motion:hover {
+  text-decoration: underline;
+}
+dialog {
+  background: #f3f1eb;
+  color: #101618;
+  border: none;
+  border-radius: 22px;
+  width: min(92%, 540px);
+  padding: clamp(26px, 4vw, 50px);
+}
+dialog::backdrop {
+  background: #0e1315a6;
+  backdrop-filter: blur(8px);
+}
+dialog p {
+  font-size: 16px;
+}
+.close {
+  position: absolute;
+  right: 18px;
+  top: 9px;
+  font-size: 32px;
+}
+h2 {
+  font-size: 32px;
+  letter-spacing: -0.05em;
+}
+@media (max-aspect-ratio: 114/100) {
+  header {
+    top: 2.4svh;
+  }
+  nav {
+    position: absolute;
+    top: 6.7svh;
+    width: 100%;
+    justify-content: space-between;
+  }
+  nav button {
+    font-size: clamp(8px,2.29vw,13px);
+    min-height: 34px;
+  }
+  .about {
+    font-size: 12px;
+    min-height: 36px;
+    padding: 0 12px;
+    gap: 4px;
+  }
+  .about svg {
+    width: 16px;
+  }
+  article {
+    left: 6vw;
+    width: 88vw;
+    top: 16svh;
+    transform: none;
+  }
+  .tag {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+  }
+  h1,
+  article:not([data-step="0"]) h1 {
+    font-size: min(12vw, 6.3svh);
+    margin: 0.21em 0 0.19em;
+    line-height: 1;
+  }
+  p {
+    font-size: clamp(13px, 1.82svh, 19px);
+    line-height: 1.38;
+    max-width: 32em;
+    margin: 0;
+  }
+  article .cta {
+    position: fixed;
+    bottom: 8.7svh;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    padding: 0.85em 1.4em;
+  }
+  footer {
+    bottom: 1.1svh;
+  }
+  .motion,
+  .count {
+    font-size: 11px;
+  }
+  .track {
+    width: 15vw;
+  }
+}
+@media (max-height: 650px) and (max-aspect-ratio: 114/100) {
+  .tag {
+    display: none;
+  }
+  article {
+    top: 17svh;
+  }
+  h1,
+  article:not([data-step="0"]) h1 {
+    font-size: 5.6svh;
+  }
+}
+@media (max-height: 550px) and (min-aspect-ratio: 114/100) {
+
+  article {
+    width: 46vw;
+  }
+  h1,
+  article:not([data-step="0"]) h1 {
+    font-size: 10vh;
+    margin: 0.14em 0;
+  }
+  p {
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
+  .cta {
+    padding: 9px 16px;
+    font-size: 12px;
+  }
+  footer {
+    bottom: 0;
+  }
+  header {
+    top: 2vh;
+  }
+  .tag {
+    display: none;
+  }
+}
+
+.stage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+main.dark .motion {
+  background: #0e1315df;
+  padding: 0 10px;
+  border-radius: 20px;
+}
+@media (max-width: 370px) {
+  .logo {
+    font-size: 18px;
+    gap: 6px;
+  }
+  .about {
+    font-size: 11px;
+    padding: 0 9px;
+  }
+
+}
+article:has(.cta:focus-visible) {
+  opacity: 1;
+}
+article:has(.cta:focus-visible) .cta {
+  outline-offset: 4px;
+}

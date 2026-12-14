@@ -1,12 +1,14 @@
 # MonaSync Site
 
-Site estático de distribuição do MonaSync para Windows, com instalação 3D do fluxo Gestores → MonaSync → PDVs, demonstração de parametrização por PDV, mapa de integrações e notas públicas de versão.
+A jornada em 3D acompanha uma venda fictícia do caixa à gestão. A rolagem controla leitura, pagamento por aproximação, impressão, envio e sincronização. Os modelos de Blender estão em `public/` e os geradores em `art/`. A página de [recursos](public/recursos.html) mantém a demonstração de parametrização, as integrações e as notas de versão.
 
 [Abrir o site do MonaSync](https://monalisa-sistemas.github.io/MonaSync-Site/)
 
 ## Prévia local
 
-Na raiz, executar `python -m http.server 4173 --bind 127.0.0.1 --directory public` e abrir [a prévia](http://127.0.0.1:4173/). O navegador carrega os recursos diretamente de `public/`. Também é possível abrir [o index local](public/index.html) diretamente pelo Explorador. A API pública do GitHub fornece a versão e as notas do último instalador completo elegível. Se a consulta falhar, a página identifica o instalador de referência.
+Com Node 26 e Chrome instalados, execute `npm ci` e `npm run verify` para gerar a exportação e testar a página. Execute `npm start` para [ver a prévia](http://127.0.0.1:3180/MonaSync-Site/). Para editar com atualização automática, use `npm run dev` na raiz local sem o prefixo.
+
+O botão de download abre `baixar.html`. A API pública do GitHub fornece a versão e as notas do último instalador completo elegível. Se a consulta falhar, a página identifica o instalador de referência. O workflow manual do Pages publica somente `out/`, gerado por `npm run build`.
 
 ## Caderno do site
 
