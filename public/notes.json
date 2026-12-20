@@ -4,23 +4,20 @@
     "version": "1.1.109",
     "date": "2026-12-09T19:12:17Z",
     "body": "Build 152.\n\n- A carga de catálogo preserva o histórico de tabelas de preço inativas ou excluídas. A sincronização registra as alterações após confirmar a gravação.\n- A tela de formas de pagamento deixa mais claras as opções de crediário, parcelamento e financiamento.\n- Ingredientes longos das receitas são armazenados sem corte. Se uma receita tiver um erro de gravação recuperável, a carga registra a pendência, preserva a receita anterior e grava os demais dados.",
-    "size": 195095595,
-    "url": "https://github.com/Monalisa-Sistemas/MonaSync-Updates/releases/download/1.1.109/MonaSync-Setup-1.1.109.exe"
+    "size": 195095595
   },
   {
     "tag": "1.1.108",
     "version": "1.1.108",
     "date": "2026-12-09T02:12:55Z",
     "body": "Build 151.\n\nA atualização 1.1.108 melhora a publicação de vendas e documentos fiscais no SincData, reduzindo republicações e preservando as informações originais de autorização. Também corrige a navegação nas telas de Cozinha e Auditoria de Mesas do Restaurante.",
-    "size": 194903546,
-    "url": "https://github.com/Monalisa-Sistemas/MonaSync-Updates/releases/download/1.1.108/MonaSync-Setup-1.1.108.exe"
+    "size": 194903546
   },
   {
     "tag": "1.1.107",
     "version": "1.1.107",
     "date": "2026-12-08T16:10:10Z",
     "body": "Build 150.\n\n- Libera devoluções de vendas com autorização fiscal comprovada pelo XML original, com a conferência fiscal registrada.\n- Reduz o uso de recursos enquanto o MonaSync está ocioso, principalmente em computadores com pouca memória. As mudanças cobrem o Console, a impressão, o iFood e as rotinas de sincronização.\n- Inclui informações sobre espaço ocupado pelo banco no pacote de diagnóstico.",
-    "size": 195034620,
-    "url": "https://github.com/Monalisa-Sistemas/MonaSync-Updates/releases/download/1.1.107/MonaSync-Setup-1.1.107.exe"
+    "size": 195034620
   }
 ]

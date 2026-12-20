@@ -86,7 +86,7 @@ Os três WebP de referência derivam dos testes visuais de 900 × 600 px do apli
 | Movimento reduzido ativado antes de abrir | Pôster, fotos e dados aparecem em posição de leitura. Demonstração e mapa aceitam interação sem deslocamento animado. |
 | Pausa manual no hero | Giro, resposta à rolagem e aproximação do fundo congelam. Reproduzir restabelece os três no ponto de leitura atual. |
 | Canvas fora da janela ou aba em segundo plano | Interromper o ciclo de desenho. As consultas de versão continuam independentes da cena. |
-| JavaScript desligado | O pôster permanece, as etapas podem ser lidas, o mapa conserva a explicação, as fichas expandem e o link de download aponta para o instalador de referência. |
+| JavaScript desligado | O pôster permanece, as etapas podem ser lidas, o mapa conserva a explicação, as fichas expandem e o link de download abre a página oficial da versão atual. |
 | WebGL indisponível | A imagem estática mostra Gestores, MonaSync e os dois PDVs. Nenhum recurso comercial depende do shader. |
 | Scroll rápido do topo ao rodapé | Liberar o palco e mostrar as notas imediatamente. Links e navegação do navegador continuam operando. |
 | Retorno via teclado ou navegação anterior | O foco continua no elemento escolhido. A mudança de capítulo pela rolagem não deve redirecionar o foco. |

@@ -8,7 +8,7 @@ A jornada em 3D acompanha uma venda fictícia do caixa à gestão. A rolagem con
 
 Com Node 26 e Chrome instalados, execute `npm ci` e `npm run verify` para gerar a exportação e testar a página. Execute `npm start` para [ver a prévia](http://127.0.0.1:3180/MonaSync-Site/). Para editar com atualização automática, use `npm run dev` na raiz local sem o prefixo.
 
-O botão de download abre `baixar.html`. A API pública do GitHub fornece a versão e as notas do último instalador completo elegível. Se a consulta falhar, a página identifica o instalador de referência. O workflow manual do Pages publica somente `out/`, gerado por `npm run build`.
+O botão de download abre `baixar.html`. Cada tentativa consulta a versão estável marcada como `latest` no canal MonaSync-Updates. Se o site não conseguir confirmar o instalador, ele abre a página oficial da versão atual. As notas locais servem apenas para leitura. O workflow manual do Pages publica somente `out/`, gerado por `npm run build`.
 
 ## Caderno do site
 

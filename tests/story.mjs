@@ -280,9 +280,11 @@ test("o download inicial seleciona o instalador estável completo do canal ofici
     await page.route("https://api.github.com/**", (route) => {
       const path = new URL(route.request().url()).pathname;
       const tag = path.split("/").pop();
-      const json = path.endsWith("/tags")
+      const json = path.endsWith("/latest")
+        ? { tag_name: "print-agent-1.2.0" }
+        : path.endsWith("/tags")
         ? [{ name: "v3.0.1" }, { name: "v3.0.2" }]
-        : { tag_name: tag, published_at: "2026-01-01T00:00:00Z",
+        : { tag_name: tag, draft: false, prerelease: false, published_at: "2026-01-01T00:00:00Z",
             assets: [{ name: tag === "v3.0.1" ? file : "delta.zip",
               browser_download_url: target, state: "uploaded", size: 1234 }] };
       return route.fulfill({ json });
@@ -303,5 +305,98 @@ test("links antigos abrem as notas locais mesmo sem acesso à API", async () => 
     await page.goto(new URL("index.html#versoes", url).href);
     await page.waitForURL("**/recursos.html#versoes");
     await assertion(page.locator("#release-list")).not.toBeEmpty();
+  });
+});
+
+const apiRoot = "https://api.github.com/repos/Monalisa-Sistemas/MonaSync-Updates";
+const releaseRoot = "https://github.com/Monalisa-Sistemas/MonaSync-Updates/releases";
+function releaseFixture(tag) {
+  const name = "MonaSync-Setup-" + tag.replace(/^v/, "") + ".exe";
+  return {
+    tag_name: tag, draft: false, prerelease: false, published_at: "2026-01-01T00:00:00Z",
+    assets: [{ name, browser_download_url: releaseRoot + "/download/" + tag + "/" + name,
+      size: 1234, state: "uploaded" }],
+  };
+}
+
+async function downloadTarget(page, navigate) {
+  const requested = page.waitForRequest(releaseRoot + "/**");
+  await navigate();
+  return (await requested).url();
+}
+
+async function interceptDownloads(page, api) {
+  await page.route("https://github.com/**", (route) => route.fulfill({ status: 204 }));
+  await page.route("https://api.github.com/**", api);
+}
+
+test("download consulta latest a cada clique, inclusive após publicar outra versão", async () => {
+  await visit({ disableWebGL: true }, async (page) => {
+    let release = releaseFixture("v3.0.1");
+    const calls = [];
+    await interceptDownloads(page, (route) => {
+      calls.push(route.request().url());
+      return route.fulfill({ json: release });
+    });
+    const first = await downloadTarget(page, () => page.locator("a.download").click());
+    assert.equal(first, release.assets[0].browser_download_url);
+    release = releaseFixture("3.0.2");
+    const retry = await downloadTarget(page, () => page.getByRole("button", { name: "Tentar novamente" }).click());
+    assert.equal(retry, release.assets[0].browser_download_url);
+    assert.equal(calls.length, 2);
+    assert.ok(calls.every((address) => address.startsWith(apiRoot + "/releases/latest?")));
+    assert.notEqual(calls[0], calls[1]);
+  });
+});
+
+for (const [scenario, reply] of [
+  ["limite da API", (route) => route.fulfill({ status: 403 })],
+  ["rede indisponível", (route) => route.abort()],
+  ["consulta sem resposta", () => {}],
+  ["pré-lançamento", (route) => route.fulfill({ json: { ...releaseFixture("3.0.2"), prerelease: true } })],
+  ["rascunho", (route) => route.fulfill({ json: { ...releaseFixture("3.0.2"), draft: true } })],
+  ["instalador ausente", (route) => route.fulfill({ json: { ...releaseFixture("3.0.2"), assets: [] } })],
+  ["link de outra versão", (route) => {
+    const release = releaseFixture("3.0.2");
+    release.assets[0].browser_download_url = releaseFixture("3.0.1").assets[0].browser_download_url;
+    return route.fulfill({ json: release });
+  }],
+]) {
+  test("download abre a página oficial sem escolher versão antiga em caso de " + scenario, async () => {
+    await visit({ disableWebGL: true }, async (page) => {
+      await interceptDownloads(page, reply);
+      const target = await downloadTarget(page, () =>
+        page.goto(new URL("baixar.html", url).href, { waitUntil: "commit" }),
+      );
+      assert.equal(target, releaseRoot + "/latest");
+    });
+  });
+}
+
+test("download sem JavaScript abre a versão atual no canal oficial", async () => {
+  await visit({ javaScriptEnabled: false }, async (page) => {
+    await interceptDownloads(page, (route) => route.abort());
+    const target = await downloadTarget(page, () => page.locator("a.download").click());
+    assert.equal(target, releaseRoot + "/latest");
+  });
+});
+
+test("download dos três botões ignora a versão das notas mesmo após falha no canal", async () => {
+  await visit({ disableWebGL: true }, async (page) => {
+    const current = releaseFixture("3.0.2");
+    let offline = false;
+    await interceptDownloads(page, (route) => {
+      const path = new URL(route.request().url()).pathname;
+      if (path.endsWith("/latest"))
+        return offline ? route.abort() : route.fulfill({ json: current });
+      return route.fulfill({ json: path.endsWith("/tags") ? [{ name: "3.0.1" }] : releaseFixture("3.0.1") });
+    });
+    for (const selector of [".header-download", ".hero-actions [data-download]", ".kit-download"]) {
+      await page.goto(new URL("recursos.html", url).href);
+      await assertion(page.locator("#kit-version")).toHaveText("MonaSync 3.0.1");
+      const target = await downloadTarget(page, () => page.locator(selector).click());
+      assert.equal(target, offline ? releaseRoot + "/latest" : current.assets[0].browser_download_url);
+      offline = true;
+    }
   });
 });

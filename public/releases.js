@@ -6,7 +6,6 @@
   const pageSize = 100;
   const historyLength = 3;
   const page = "https://github.com/" + repo + "/releases";
-  const buttons = [...document.querySelectorAll("[data-download]")];
   const list = document.getElementById("release-list");
   const status = document.getElementById("release-status");
   const dateFormat = new Intl.DateTimeFormat("pt-BR", {
@@ -16,11 +15,8 @@
     timeZone: "America/Sao_Paulo",
   });
   const downloadForm = document.getElementById("baixar-monasync");
-  const referenceDownload = installerUrl(downloadForm.dataset.referenceTag);
-  let downloadTarget = referenceDownload;
   let lastCheck = 0;
   let pending;
-  let confirmedRows;
   let renderedHistory = "";
 
   function versionOf(tag) {
@@ -36,14 +32,17 @@
   function fromRelease(release, tag) {
     if (
       !release ||
+      typeof tag !== "string" ||
+      !semanticTag.test(tag) ||
       release.tag_name !== tag ||
-      release.draft ||
-      release.prerelease
+      release.draft !== false ||
+      release.prerelease !== false ||
+      !Array.isArray(release.assets)
     )
       return null;
     const version = versionOf(tag);
     const url = installerUrl(tag);
-    const asset = release.assets?.find(
+    const asset = release.assets.find(
       (asset) =>
         asset.name === "MonaSync-Setup-" + version + ".exe" &&
         asset.browser_download_url === url &&
@@ -69,7 +68,7 @@
     try {
       const response = await fetch(url, {
         signal: controller.signal,
-        cache: "no-cache",
+        cache: "no-store",
       });
       if (allowMissing && response.status === 404) return { data: null };
       if (!response.ok) throw Error("Canal indisponível");
@@ -101,7 +100,7 @@
     );
   }
 
-  async function resolveChannel() {
+  async function resolveChannel(limit = historyLength) {
     const tags = await stableTags();
     const rows = [];
     const versions = new Set();
@@ -109,10 +108,10 @@
     // with a prefixed tag. Only complete Windows installers enter the result.
     for (
       let offset = 0;
-      offset < tags.length && rows.length < historyLength;
-      offset += historyLength
+      offset < tags.length && rows.length < limit;
+      offset += limit
     ) {
-      const batch = tags.slice(offset, offset + historyLength);
+      const batch = tags.slice(offset, offset + limit);
       const releases = await Promise.allSettled(
         batch.map(async (tag) => {
           const response = await request(api + "/releases/tags/" + tag, true);
@@ -120,7 +119,7 @@
         }),
       );
       for (const result of releases) {
-        if (rows.length === historyLength) break;
+        if (rows.length === limit) break;
         if (result.status === "rejected") {
           if (rows.length) return rows;
           throw result.reason;
@@ -188,113 +187,75 @@
     });
     list.replaceChildren(...details);
   }
-  function display(rows, fresh) {
-    const row = rows[0];
-    const href = row?.url || null;
-    downloadTarget = href;
-    status.textContent = row ? "" : "O download está temporariamente indisponível.";
-    for (const button of buttons) {
-      button.disabled = !row;
-      button.setAttribute(
-        "aria-label",
-        row
-          ? "Baixar MonaSync " + row.version + " para Windows"
-          : "Download indisponível",
-      );
+  // Nunca reutilize um endereço das notas, de outra aba ou de um clique anterior.
+  async function latestInstaller() {
+    const { data } = await request(api + "/releases/latest?check=" + Date.now());
+    if (data?.tag_name?.startsWith("print-agent-")) {
+      // O agente de impressão tem seu próprio versionamento no mesmo canal.
+      return (await resolveChannel(1))[0];
     }
-    document
-      .querySelector(".version-chip")
-      .toggleAttribute("data-confirmed", Boolean(row && fresh));
+    return fromRelease(data, data?.tag_name);
+  }
+
+  if (downloadForm.hasAttribute("data-download-page")) {
+    const button = downloadForm.querySelector("button");
+    async function startDownload() {
+      if (button.disabled) return;
+      button.disabled = true;
+      status.textContent = "Consultando a versão mais recente…";
+      try {
+        const installer = await latestInstaller();
+        if (installer) {
+          status.textContent = "Download solicitado para o MonaSync " + installer.version + ".";
+          location.assign(installer.url);
+          return;
+        }
+      } catch {
+        // Uma falha de rede ou limite da API não autoriza baixar outra versão.
+      } finally {
+        button.disabled = false;
+        button.textContent = "Tentar novamente";
+      }
+      status.textContent = "Não foi possível confirmar o instalador. Abrindo a versão oficial no GitHub…";
+      location.assign(page + "/latest");
+    }
+    downloadForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      startDownload();
+    });
+    startDownload();
+    return;
+  }
+
+  // Os formulários de recursos.html sempre navegam para baixar.html.
+  // A consulta de histórico só atualiza informações visuais.
+  function display(rows) {
+    const row = rows[0];
+    status.textContent = row ? "" : "Não foi possível atualizar as notas de versão.";
+    document.getElementById("history-label").hidden = Boolean(row);
+    document.querySelector(".version-chip").toggleAttribute("data-confirmed", Boolean(row));
     const fileSize = row
-      ? (row.size / 1e6).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) +
-        " MB"
+      ? " · " + (row.size / 1e6).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + " MB"
       : "";
     document.getElementById("kit-version").textContent = row
       ? "MonaSync " + row.version
       : "MonaSync para Windows";
-    document.getElementById("kit-file").textContent = row
-      ? "Windows x64 · " + fileSize
-      : "Windows x64";
+    document.getElementById("kit-file").textContent = "Windows x64" + fileSize;
     document.getElementById("version-chip").textContent = row
-      ? fresh
-        ? "Versão " + row.version + " disponível"
-        : "Versão " + row.version
+      ? "Versão " + row.version + " disponível"
       : "Notas de versão";
-    document.getElementById("download-label").textContent = row
-      ? "Baixar para Windows"
-      : "Download indisponível";
-    document.getElementById("file-info").textContent = row
-      ? "Instalador .exe · " + fileSize
-      : "Instalador indisponível";
-    renderHistory(rows);
-    return href;
-  }
-
-  async function refresh() {
-    try {
-      const rows = await resolveChannel();
-      confirmedRows = rows;
-      return display(rows, true);
-    } catch {
-      if (confirmedRows !== undefined) return display(confirmedRows, false);
-      if (location.protocol === "file:") return referenceDownload;
-      try {
-        const { data } = await request("./notes.json");
-        const saved = data.filter(
-          (row) =>
-            semanticTag.test(row.tag) &&
-            row.version === versionOf(row.tag) &&
-            row.url === installerUrl(row.tag) &&
-            row.size > 0 &&
-            Number.isFinite(Date.parse(row.date)),
-        );
-        if (saved.length && saved[0].url === referenceDownload)
-          return display(saved, false);
-      } catch {
-        /* The HTML already links to the individually checked installer. */
-      }
-      return referenceDownload;
-    } finally {
-      lastCheck = Date.now();
-    }
+    document.getElementById("file-info").textContent = "Instalador .exe" + fileSize;
+    if (row) renderHistory(rows);
   }
 
   function check() {
-    pending ??= refresh().finally(() => {
-      pending = undefined;
-    });
-    return pending;
+    pending ??= resolveChannel()
+      .then(display, () => display([]))
+      .finally(() => {
+        pending = undefined;
+        lastCheck = Date.now();
+      });
   }
-  if (downloadForm.hasAttribute("data-download-page")) {
-    const button = downloadForm.querySelector("button");
-    async function startDownload() {
-      button.disabled = true;
-      status.textContent = "Preparando o download…";
-      try {
-        const rows = await resolveChannel();
-        downloadTarget = rows[0]?.url;
-      } catch {
-        downloadTarget = referenceDownload;
-      }
-      button.disabled = !downloadTarget;
-      status.textContent = downloadTarget
-        ? "Seu download está pronto."
-        : "O download está temporariamente indisponível.";
-      if (downloadTarget) location.assign(downloadTarget);
-    }
-    downloadForm.addEventListener("submit", event => {
-      event.preventDefault();
-      if (downloadTarget) location.assign(downloadTarget);
-    });
-    window.addEventListener("load", startDownload, { once: true });
-    return;
-  }
-
-  downloadForm.addEventListener("submit", async event => {
-    event.preventDefault();
-    const target = Date.now() - lastCheck < 60000 ? downloadTarget : await check();
-    if (target) location.assign(target);
-  });
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden && Date.now() - lastCheck >= 60000) check();
   });
